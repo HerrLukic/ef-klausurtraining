@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Variablen: deklarieren, initialisieren, zuweisen · Klausurtraining IF EF</title>
+<style>
+:root{
+ --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5b6274; --line:#e2e0d8; --line2:#cfccc2;
+ --accent:#2459a6; --accent-soft:#e4ecf8;
+ --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3261e; --bad-soft:#fde8e6; --warn:#8a5300; --warn-soft:#fff3dc;
+ --code-bg:#f3f4f7; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.06),0 2px 8px rgba(28,34,48,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 80px}
+header.top{background:var(--accent);color:#fff;padding:14px 0 18px}
+header.top .wrap{padding-bottom:0}
+header.top a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header.top h1{margin:6px 0 2px;font-size:26px;line-height:1.25}
+header.top .sub{opacity:.9;font-size:15px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
+nav.steps .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav.steps button{flex:1 0 auto;min-height:48px;border:2px solid var(--line2);background:#fff;border-radius:12px;
+ font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+nav.steps button .st{display:block;font-size:13px;color:var(--muted)}
+nav.steps button.fertig{border-color:var(--ok);background:var(--ok-soft)}
+nav.steps button.fertig .st{color:var(--ok);font-weight:600}
+section.part{scroll-margin-top:80px;margin-top:26px}
+section.part>h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.part>h2 .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+ background:var(--accent);color:#fff;font-size:18px;flex:0 0 auto}
+section.part>.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:19px}
+.goals{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.goals ul{margin:6px 0 0;padding-left:22px}
+.hint{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:16px;margin-top:12px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;
+ font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;font-size:15.5px;line-height:1.5;margin:10px 0}
+pre.code .ln{display:block;white-space:pre}
+pre.code .ln.mark{background:#fff3c4}
+pre.code .no{display:inline-block;width:2.2em;color:#9aa0ac;user-select:none}
+pre.code .k{color:#7a2e9d;font-weight:600} pre.code .c{color:#5d7a5d} pre.code .s{color:#a34a12} pre.code .n{color:#1f5fae}
+code{font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;background:var(--code-bg);border-radius:5px;padding:1px 5px;font-size:.93em}
+.uml{display:inline-block;border:2px solid var(--ink);background:#fff;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15px;min-width:230px;margin:8px 0;vertical-align:top}
+.uml .uh{text-align:center;font-weight:700;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.uml .ub{padding:6px 10px;border-bottom:2px solid var(--ink)} .uml .ub:last-child{border-bottom:0}
+.uml.obj{border-radius:12px} .uml.obj .uh{font-weight:600}
+.side{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.side>div{flex:1 1 280px;min-width:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0}
+.box .bt{font-weight:700;margin-bottom:4px}
+.box.merke{background:var(--accent-soft);border-left:5px solid var(--accent)}
+.box.info{background:#f0f0ec;border-left:5px solid var(--line2)}
+.box.achtung{background:var(--warn-soft);border-left:5px solid var(--warn)}
+.box p:first-of-type{margin-top:0} .box p:last-child{margin-bottom:0}
+.video{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fafaf7}
+.video .vi{font-size:26px;line-height:1}
+.video a{font-weight:600}
+.video .vh{font-size:15px;color:var(--muted)}
+.task{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.task:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tnum{font-weight:700;color:var(--accent)}
+.badge{font-size:13px;border-radius:20px;padding:2px 10px;background:#eceae3;color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.opt{min-height:48px;text-align:left;font:inherit;padding:8px 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt code{background:transparent;padding:0}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.fb{border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#174d2f}
+.fb.bad{background:var(--bad-soft);color:#7d1a14}
+.fb.neutral{background:#f0f0ec}
+.btn{min-height:48px;font:inherit;font-weight:600;padding:8px 18px;border-radius:12px;border:2px solid var(--accent);
+ background:var(--accent);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.cls-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.cls-row .it{flex:1 1 260px;min-width:0}
+.cls-row .it pre.code{margin:0}
+.cls-row .ch{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;font:inherit;font-size:15px;padding:6px 12px;border:2px solid var(--line2);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cls-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.cls-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.cls-row .rf{flex-basis:100%;font-size:15px;color:#7d1a14;display:none}
+.cls-row.wrong .rf{display:block}
+table.trace input,table.trace select{font:inherit;font-family:ui-monospace,Consolas,Menlo,monospace;width:100%;min-width:80px;min-height:42px;
+ border:2px solid var(--line2);border-radius:8px;padding:4px 8px;background:#fffef5}
+table.trace td.given{font-family:ui-monospace,Consolas,Menlo,monospace;background:#f7f7f4}
+table.trace td.right input,table.trace td.right select{border-color:var(--ok);background:var(--ok-soft)}
+table.trace td.wrong input,table.trace td.wrong select{border-color:var(--bad);background:var(--bad-soft)}
+.buglines{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;background:var(--code-bg)}
+.bugl{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e7ec;background:transparent;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15.5px;white-space:pre;padding:7px 10px;min-height:40px;cursor:pointer;color:var(--ink)}
+.bugl:last-child{border-bottom:0}
+.bugl .no{display:inline-block;width:2.2em;color:#9aa0ac}
+.bugl.right{background:var(--ok-soft);outline:2px solid var(--ok)}
+.bugl.wrong{background:var(--bad-soft)}
+.pars{display:flex;flex-wrap:wrap;gap:14px}
+.pars>div{flex:1 1 300px;min-width:0}
+.pars h4{margin:6px 0;font-size:15px;color:var(--muted)}
+.plist{min-height:60px;border:2px dashed var(--line2);border-radius:12px;padding:6px;background:#fff}
+.pl{display:block;width:100%;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;white-space:pre;
+ border:1px solid var(--line2);border-radius:8px;background:var(--code-bg);padding:7px 10px;margin:4px 0;min-height:40px;cursor:pointer;color:var(--ink);overflow-x:auto}
+.plist.ans .pl{background:#fffef5}
+.paper .aufg{border-left:5px solid var(--accent);padding-left:14px}
+.paper .pts{font-weight:700;white-space:nowrap}
+.sol{display:none;margin-top:12px;border-top:2px dashed var(--line2);padding-top:10px}
+.sol.show{display:block}
+.krit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.krit input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+.krit .kp{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:8px}
+.sum{font-weight:700;margin-top:8px;font-size:18px}
+.donebar{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--ok-soft);color:#174d2f;display:none}
+.donebar.show{display:block}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+@media (max-width:560px){ header.top h1{font-size:22px} nav.steps button{font-size:14px} .card{padding:14px 12px} }
+
+:root{--accent:#17676a;--accent-soft:#e2efed}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="index.html">← Übersicht Klausurtraining</a>
+<h1>Variablen: deklarieren, initialisieren, zuweisen</h1>
+<div class="sub">Station 2 von 6 · Informatik EF · Klausurtraining Programmieren</div>
+</div></header>
+<nav class="steps"><div class="wrap"><button id="nav0">① Verstehen<span class="st"></span></button><button id="nav1">② Prüfen<span class="st"></span></button><button id="nav2">③ Üben<span class="st"></span></button><button id="nav3">④ Klausurtraining<span class="st"></span></button></div></nav>
+<main class="wrap">
+<div class="goals"><b>Danach kannst du …</b><ul><li>in einem Quelltext erkennen und benennen, wo deklariert, initialisiert und zugewiesen wird,</li><li>Werte von Variablen Schritt für Schritt verfolgen,</li><li>den Fehler „Datentyp vor dem Attribut im Konstruktor“ erklären und beheben.</li></ul>
+<div class="hint">So arbeitest du: Lies ① und schau dir bei Bedarf ein Video an. Prüfe dich mit ②, übe mit ③ und schreib zum Schluss ④ auf Papier wie in der Klausur. Fühlst du dich sicher? Dann spring direkt zu ④.</div></div>
+<section class="part" id="teil0"><h2><span class="num">1</span>Verstehen</h2><p class="lead">Diese Begriffe kennst du aus der Stunde, in der der Inspektor 0 zeigte.</p><div class="card"><h3>Drei Begriffe</h3><div class="tw"><table class=""><tr><th>Begriff</th><th>Was passiert?</th><th>Beispiel</th></tr><tr><td><b>Deklarieren</b></td><td>Eine <b>neue</b> Variable entsteht. Dafür schreibst du den Datentyp vor den Namen.</td><td><code>private int akkustand;</code></td></tr><tr><td><b>Initialisieren</b></td><td>Eine Variable bekommt ihren <b>ersten</b> Wert. Bei Attributen passiert das im Konstruktor.</td><td><code>akkustand = pKapazitaet;</code></td></tr><tr><td><b>Zuweisen</b></td><td>Eine Variable, die es schon gibt, bekommt einen <b>neuen</b> Wert.</td><td><code>akkustand = akkustand - tempo;</code></td></tr></table></div><p>Beides in einer Zeile geht auch: <code>int rest = 5;</code> deklariert die Variable <code>rest</code> und initialisiert sie mit 5. Auch Parameter wie <code>int pKapazitaet</code> sind deklarierte Variablen – sie bekommen ihren Wert beim Aufruf.</p><div class="box merke"><div class="bt">💡 Faustregel</div><p>Steht ein Datentyp davor, entsteht eine <b>neue</b> Variable. Steht keiner davor, bekommt eine Variable, die es <b>schon gibt</b>, einen Wert.</p></div><h3>Eine Zuweisung richtig lesen</h3><p>Das Zeichen <code>=</code> ist in Java kein Gleichheitszeichen wie in Mathe. Java rechnet zuerst die <b>rechte</b> Seite aus und speichert das Ergebnis dann in der Variable <b>links</b>.</p><pre class="code"><span class="ln">akkustand = akkustand - tempo;</span></pre><p>Beispiel: <code>akkustand</code> ist 3000, <code>tempo</code> ist 2. Rechts ergibt sich 3000 − 2 = 2998. Dieser Wert wird in <code>akkustand</code> gespeichert. Der alte Wert 3000 ist danach weg.</p><h3>Die Falle: ein Datentyp zu viel</h3><div class="side"><div><pre class="code nums"><span class="ln"><span class="no">1</span><span class="k">public</span> Saugroboter(<span class="k">int</span> pKapazitaet)</span><span class="ln"><span class="no">2</span>{</span><span class="ln"><span class="no">3</span>    kapazitaet = pKapazitaet;</span><span class="ln mark"><span class="no">4</span>    <span class="k">int</span> akkustand = pKapazitaet;</span><span class="ln"><span class="no">5</span>    tempo = <span class="n">2</span>;</span><span class="ln"><span class="no">6</span>}</span></pre></div><div><p>Nach <code>new Saugroboter(3000)</code> zeigt der Inspektor <code>kapazitaet = 3000</code>, <code>akkustand = 0</code>, <code>tempo = 2</code>. Warum 0?</p></div></div><p>In Zeile 4 steht <code>int</code> vor <code>akkustand</code>. Damit wird eine <b>neue, lokale Variable</b> deklariert, die zufällig genauso heißt wie das Attribut. Sie bekommt den Wert 3000 – und verschwindet, sobald der Konstruktor fertig ist. Das <b>Attribut</b> <code>akkustand</code> wurde nie initialisiert. Attribute vom Typ int haben dann den Wert 0.</p><div class="box achtung"><div class="bt">⚠️ So vermeidest du den Fehler</div><p>Im Konstruktor und in Methoden steht vor einem Attribut <b>nie</b> ein Datentyp. Den Datentyp schreibst du nur einmal: oben bei der Deklaration des Attributs.</p></div><h3>Datentypen, die du kennen solltest</h3><div class="tw"><table class=""><tr><th>Datentyp</th><th>speichert</th><th>Beispielwerte</th></tr><tr><td><code>int</code></td><td>ganze Zahlen</td><td>0, 3000, −4</td></tr><tr><td><code>double</code></td><td>Kommazahlen (mit Punkt!)</td><td>2.5, 75.0</td></tr><tr><td><code>boolean</code></td><td>Wahrheitswerte</td><td>true, false</td></tr><tr><td><code>String</code></td><td>Texte</td><td>"Akku leer"</td></tr></table></div><h3>Videos zum Thema (freiwillig)</h3><div class="video"><div class="vi">🎬</div><div><a href="https://studyflix.de/informatik/variablen-216" target="_blank" rel="noopener">Studyflix: Java Variablen</a><div class="vh">Erklärt Deklarieren und Initialisieren. Datentypen wie <code>char</code> aus dem Video brauchst du für die Klausur nicht.</div></div></div><div id="lesen0"></div></div></section>
+<section class="part" id="teil1"><h2><span class="num">2</span>Prüfen</h2><p class="lead">Kurze Fragen mit sofortiger Rückmeldung.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil2"><h2><span class="num">3</span>Üben</h2><p class="lead">Interaktive Aufgaben. Nach zwei falschen Versuchen kannst du dir die Lösung anzeigen lassen.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil3"><h2><span class="num">4</span>Klausurtraining auf Papier</h2><p class="lead">Aufgaben im Klausurformat. Du schreibst auf Papier und bewertest dich danach selbst.</p><div class="card aufgabenliste"></div></section>
+<div class="donebar" id="gesamt">🎉 Du hast alle Teile dieser Station erledigt. Zurück zur <a href="index.html">Übersicht</a>.</div>
+<footer>Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt.</footer>
+</main>
+<script type="application/json" id="daten">{"id": "s2", "teile": [{"aufgaben": [{"id": "s2-lesen", "typ": "lesen"}]}, {"aufgaben": [{"id": "s2-q1", "typ": "mc", "titel": "", "frage": "Was passiert in der Zeile <code>private int punkte;<\/code>?", "optionen": [{"t": "Die Variable wird initialisiert.", "ok": false, "fb": "Es wird kein Wert gesetzt – es steht kein = in der Zeile."}, {"t": "Die Variable wird deklariert.", "ok": true, "fb": "Mit Datentyp und Namen entsteht eine neue Variable."}, {"t": "Die Variable wird deklariert und initialisiert.", "ok": false, "fb": "Zum Initialisieren fehlt ein Wert."}, {"t": "Der Variable wird ein neuer Wert zugewiesen.", "ok": false, "fb": "Es gibt kein =, also auch keine Zuweisung."}]}, {"id": "s2-q2", "typ": "mc", "titel": "", "frage": "Was passiert in der Zeile <code>int leben = 3;<\/code>?", "optionen": [{"t": "Die Variable wird nur deklariert.", "ok": false, "fb": "Es wird auch ein Wert gesetzt."}, {"t": "Die Variable wird nur initialisiert.", "ok": false, "fb": "Der Datentyp davor zeigt: Die Variable entsteht hier neu."}, {"t": "Einer bekannten Variable wird ein neuer Wert zugewiesen.", "ok": false, "fb": "Wegen int davor entsteht eine neue Variable."}, {"t": "Die Variable wird deklariert und initialisiert.", "ok": true, "fb": "Datentyp → neue Variable, = 3 → erster Wert."}]}, {"id": "s2-q3", "typ": "mc", "titel": "", "frage": "<code>punkte<\/code> hat den Wert 25. Dann wird <code>punkte = punkte + 10;<\/code> ausgeführt. Welchen Wert hat <code>punkte<\/code> danach?", "optionen": [{"t": "10", "ok": false, "fb": "Rechts steht punkte + 10, also wird zum alten Wert addiert."}, {"t": "35", "ok": true, "fb": "Rechts: 25 + 10 = 35. Das wird in punkte gespeichert."}, {"t": "25", "ok": false, "fb": "Die Zeile ändert den Wert."}, {"t": "Es gibt eine Fehlermeldung.", "ok": false, "fb": "In Mathe wäre die Gleichung unlösbar – in Java ist das eine ganz normale Zuweisung."}]}, {"id": "s2-q4", "typ": "mc", "titel": "", "frage": "Die Klasse Fisch hat diesen Konstruktor:<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> Fisch(<span class=\"k\">int<\/span> pTempo)<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    tempo = pTempo;<\/span><span class=\"ln\">    <span class=\"k\">int<\/span> hunger = <span class=\"n\">50<\/span>;<\/span><span class=\"ln\">}<\/span><\/pre>Welchen Wert zeigt der Inspektor für das Attribut <code>hunger<\/code> nach <code>new Fisch(10)<\/code>?", "optionen": [{"t": "50", "ok": false, "fb": "Die 50 bekommt eine neue, lokale Variable – nicht das Attribut."}, {"t": "10", "ok": false, "fb": "10 landet in tempo."}, {"t": "0", "ok": true, "fb": "Wegen int entsteht eine neue lokale Variable hunger. Das Attribut wird nie initialisiert und bleibt 0."}, {"t": "Es gibt eine Fehlermeldung beim Übersetzen.", "ok": false, "fb": "Der Compiler meldet nichts – die Zeile ist erlaubt, tut aber etwas anderes als gedacht."}]}]}, {"aufgaben": [{"id": "s2-t1", "typ": "zuordnen", "titel": "", "frage": "Hier ist eine Klasse Ampel. Ordne die markierten Zeilen zu.<pre class=\"code nums\"><span class=\"ln\"><span class=\"no\">1<\/span><span class=\"k\">public<\/span> <span class=\"k\">class<\/span> Ampel <span class=\"k\">extends<\/span> Actor<\/span><span class=\"ln\"><span class=\"no\">2<\/span>{<\/span><span class=\"ln mark\"><span class=\"no\">3<\/span>    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> phase;<\/span><span class=\"ln\"><span class=\"no\">4<\/span>    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> dauer;<\/span><span class=\"ln\"><span class=\"no\">5<\/span> <\/span><span class=\"ln\"><span class=\"no\">6<\/span>    <span class=\"k\">public<\/span> Ampel(<span class=\"k\">int<\/span> pDauer)<\/span><span class=\"ln\"><span class=\"no\">7<\/span>    {<\/span><span class=\"ln mark\"><span class=\"no\">8<\/span>        phase = <span class=\"n\">0<\/span>;<\/span><span class=\"ln mark\"><span class=\"no\">9<\/span>        dauer = pDauer;<\/span><span class=\"ln\"><span class=\"no\">10<\/span>    }<\/span><span class=\"ln\"><span class=\"no\">11<\/span> <\/span><span class=\"ln\"><span class=\"no\">12<\/span>    <span class=\"k\">public<\/span> <span class=\"k\">void<\/span> weiterschalten()<\/span><span class=\"ln\"><span class=\"no\">13<\/span>    {<\/span><span class=\"ln mark\"><span class=\"no\">14<\/span>        phase = phase + <span class=\"n\">1<\/span>;<\/span><span class=\"ln mark\"><span class=\"no\">15<\/span>        <span class=\"k\">int<\/span> rest = dauer - <span class=\"n\">5<\/span>;<\/span><span class=\"ln\"><span class=\"no\">16<\/span>    }<\/span><span class=\"ln\"><span class=\"no\">17<\/span>}<\/span><\/pre>", "optionen": ["Deklaration", "Initialisierung", "Deklaration und Initialisierung", "Zuweisung eines neuen Werts"], "items": [{"t": "Zeile 3: <code>private int phase;<\/code>", "a": "Deklaration", "fb": "Mit Datentyp und Namen entsteht die Variable, ein Wert wird nicht gesetzt."}, {"t": "Zeile 8: <code>phase = 0;<\/code>", "a": "Initialisierung", "fb": "Hier bekommt das Attribut im Konstruktor seinen ersten Wert."}, {"t": "Zeile 9: <code>dauer = pDauer;<\/code>", "a": "Initialisierung", "fb": "Auch dauer bekommt im Konstruktor seinen ersten Wert."}, {"t": "Zeile 14: <code>phase = phase + 1;<\/code>", "a": "Zuweisung eines neuen Werts", "fb": "phase hat schon einen Wert und bekommt einen neuen."}, {"t": "Zeile 15: <code>int rest = dauer - 5;<\/code>", "a": "Deklaration und Initialisierung", "fb": "Wegen int entsteht eine neue lokale Variable, die sofort einen Wert bekommt."}], "erklaerung": "Datentyp davor → neue Variable. Erster Wert → Initialisierung. Späterer Wert → Zuweisung."}, {"id": "s2-t2", "typ": "tabelle", "titel": "", "frage": "Die Zeilen werden nacheinander ausgeführt. Trage nach jeder Zeile die Werte ein. Ein Strich (–) bedeutet: Die Variable gibt es noch nicht.<pre class=\"code nums\"><span class=\"ln\"><span class=\"no\">1<\/span><span class=\"k\">int<\/span> muenzen = <span class=\"n\">5<\/span>;<\/span><span class=\"ln\"><span class=\"no\">2<\/span><span class=\"k\">int<\/span> leben = <span class=\"n\">3<\/span>;<\/span><span class=\"ln\"><span class=\"no\">3<\/span>muenzen = muenzen + <span class=\"n\">10<\/span>;<\/span><span class=\"ln\"><span class=\"no\">4<\/span>leben = leben - <span class=\"n\">1<\/span>;<\/span><span class=\"ln\"><span class=\"no\">5<\/span>muenzen = muenzen - leben * <span class=\"n\">2<\/span>;<\/span><span class=\"ln\"><span class=\"no\">6<\/span>leben = muenzen;<\/span><\/pre>", "spalten": ["nach Zeile", "muenzen", "leben"], "zeilen": [["1", {"a": "5", "alt": []}, "–"], ["2", {"a": "5", "alt": []}, {"a": "3", "alt": []}], ["3", {"a": "15", "alt": []}, {"a": "3", "alt": []}], ["4", {"a": "15", "alt": []}, {"a": "2", "alt": []}], ["5", {"a": "11", "alt": []}, {"a": "2", "alt": []}], ["6", {"a": "11", "alt": []}, {"a": "11", "alt": []}]], "erklaerung": "Zeile 5: Punkt vor Strich – 15 − 2 · 2 = 11. Zeile 6: leben bekommt den aktuellen Wert von muenzen.", "tipp": "Rechne immer zuerst die rechte Seite mit den aktuellen Werten aus."}, {"id": "s2-t3", "typ": "fehler", "titel": "", "frage": "Nach <code>new Ballwurfmaschine(20)<\/code> zeigt der Inspektor <code>baelle = 0<\/code>. <b>Tippe auf die Zeile, die das verursacht.<\/b>", "zeilen": ["<span class=\"k\">public<\/span> <span class=\"k\">class<\/span> Ballwurfmaschine <span class=\"k\">extends<\/span> Actor", "{", "    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> baelle;", "    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> weite;", " ", "    <span class=\"k\">public<\/span> Ballwurfmaschine(<span class=\"k\">int<\/span> pBaelle)", "    {", "        <span class=\"k\">int<\/span> baelle = pBaelle;", "        weite = <span class=\"n\">200<\/span>;", "    }", " ", "    <span class=\"k\">public<\/span> <span class=\"k\">void<\/span> werfen()", "    {", "        baelle = baelle - <span class=\"n\">1<\/span>;", "    }", "}"], "richtig": 7, "erklaerung": "Wegen <code>int<\/code> wird eine neue lokale Variable <code>baelle<\/code> deklariert. Sie bekommt 20 und verschwindet am Ende des Konstruktors. Das Attribut bleibt 0. Richtig: <code>baelle = pBaelle;<\/code>", "hinweise": {"3": "Die Deklaration des Attributs ist richtig.", "14": "Diese Zeile ändert den Wert erst beim Werfen."}}, {"id": "s2-t4", "typ": "tabelle", "titel": "", "frage": "Wir nehmen die Ballwurfmaschine <b>mit dem Fehler<\/b> aus Aufgabe 3. Was zeigt der Inspektor?", "spalten": ["Zeitpunkt", "baelle", "weite"], "zeilen": [["nach new Ballwurfmaschine(20)", {"a": "0", "alt": []}, {"a": "200", "alt": []}], ["danach dreimal werfen()", {"a": "-3", "alt": []}, {"a": "200", "alt": []}]], "erklaerung": "Das Attribut startet mit 0. Jedes werfen() zieht 1 ab: 0 → −1 → −2 → −3. Der Fehler fällt also auch beim Werfen auf.", "tipp": "Das Attribut baelle wurde im Konstruktor nie initialisiert."}]}, {"aufgaben": [{"id": "s2-p1", "typ": "papier", "titel": "Die Anzeigetafel am Tischkicker", "aufgabe": "<p>Für den Tischkicker im Aufenthaltsraum wird eine Anzeigetafel programmiert:<\/p><pre class=\"code nums\"><span class=\"ln\"><span class=\"no\">1<\/span><span class=\"k\">public<\/span> <span class=\"k\">class<\/span> Anzeigetafel <span class=\"k\">extends<\/span> Actor<\/span><span class=\"ln\"><span class=\"no\">2<\/span>{<\/span><span class=\"ln\"><span class=\"no\">3<\/span>    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> toreHeim;<\/span><span class=\"ln\"><span class=\"no\">4<\/span>    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> toreGast;<\/span><span class=\"ln\"><span class=\"no\">5<\/span>    <span class=\"k\">private<\/span> <span class=\"k\">int<\/span> maxTore;<\/span><span class=\"ln\"><span class=\"no\">6<\/span> <\/span><span class=\"ln\"><span class=\"no\">7<\/span>    <span class=\"k\">public<\/span> Anzeigetafel(<span class=\"k\">int<\/span> pMaxTore)<\/span><span class=\"ln\"><span class=\"no\">8<\/span>    {<\/span><span class=\"ln\"><span class=\"no\">9<\/span>        toreHeim = <span class=\"n\">0<\/span>;<\/span><span class=\"ln\"><span class=\"no\">10<\/span>        <span class=\"k\">int<\/span> toreGast = <span class=\"n\">0<\/span>;<\/span><span class=\"ln\"><span class=\"no\">11<\/span>        maxTore = pMaxTore;<\/span><span class=\"ln\"><span class=\"no\">12<\/span>    }<\/span><span class=\"ln\"><span class=\"no\">13<\/span> <\/span><span class=\"ln\"><span class=\"no\">14<\/span>    <span class=\"k\">public<\/span> <span class=\"k\">void<\/span> torHeim()<\/span><span class=\"ln\"><span class=\"no\">15<\/span>    {<\/span><span class=\"ln\"><span class=\"no\">16<\/span>        toreHeim = toreHeim + <span class=\"n\">1<\/span>;<\/span><span class=\"ln\"><span class=\"no\">17<\/span>    }<\/span><span class=\"ln\"><span class=\"no\">18<\/span>}<\/span><\/pre><p>a) Geben Sie für die Zeilen 3, 9, 10 und 16 an, ob dort deklariert, initialisiert oder ein neuer Wert zugewiesen wird. <span class='pts'>(4 Punkte)<\/span><\/p><p>b) Zeile 10 enthält einen Fehler, der beim Testen nicht auffällt: Nach <code>new Anzeigetafel(10)<\/code> zeigt der Inspektor für <code>toreGast<\/code> den Wert 0, wie gewünscht. Erläutern Sie, was Zeile 10 tatsächlich bewirkt und warum der Fehler nicht auffällt. <span class='pts'>(4 Punkte)<\/span><\/p>", "loesung": "<div class=\"tw\"><table class=\"\"><tr><th>Zeile<\/th><th>Lösung<\/th><\/tr><tr><td>3<\/td><td>Deklaration des Attributs toreHeim<\/td><\/tr><tr><td>9<\/td><td>Initialisierung von toreHeim mit 0<\/td><\/tr><tr><td>10<\/td><td>Deklaration und Initialisierung einer neuen lokalen Variable toreGast<\/td><\/tr><tr><td>16<\/td><td>Zuweisung eines neuen Werts an toreHeim<\/td><\/tr><\/table><\/div><p>b) Wegen <code>int<\/code> wird in Zeile 10 eine neue lokale Variable <code>toreGast<\/code> deklariert und mit 0 initialisiert. Sie gibt es nur im Konstruktor; danach verschwindet sie. Das Attribut <code>toreGast<\/code> wird nicht initialisiert. Der Fehler fällt nicht auf, weil int-Attribute ohne Initialisierung ohnehin den Wert 0 haben – zufällig genau der gewünschte Startwert. Sollte das Spiel z. B. mit einem Vorsprung von 3 Toren starten (<code>int toreGast = 3;<\/code>), würde der Inspektor trotzdem 0 zeigen.<\/p>", "kriterien": [["a) Zeile 3: Deklaration", 1], ["a) Zeile 9: Initialisierung", 1], ["a) Zeile 10: Deklaration und Initialisierung (neue Variable)", 1], ["a) Zeile 16: Zuweisung eines neuen Werts", 1], ["b) erläutert, dass durch int eine neue lokale Variable entsteht", 1], ["b) erläutert, dass das Attribut nicht initialisiert wird", 1], ["b) erläutert, dass die lokale Variable nach dem Konstruktor verschwindet", 1], ["b) erläutert, dass int-Attribute ohne Initialisierung 0 sind und der Fehler deshalb nicht auffällt", 1]], "nachher": ""}, {"id": "s2-p2", "typ": "papier", "titel": "Werte verfolgen", "aufgabe": "<p>Die folgenden Zeilen stehen nacheinander in einer Methode.<\/p><pre class=\"code nums\"><span class=\"ln\"><span class=\"no\">1<\/span><span class=\"k\">int<\/span> a = <span class=\"n\">4<\/span>;<\/span><span class=\"ln\"><span class=\"no\">2<\/span><span class=\"k\">int<\/span> b = a * <span class=\"n\">3<\/span>;<\/span><span class=\"ln\"><span class=\"no\">3<\/span>a = b - a;<\/span><span class=\"ln\"><span class=\"no\">4<\/span>b = b + a;<\/span><span class=\"ln\"><span class=\"no\">5<\/span>a = a - b;<\/span><\/pre><p>Ermitteln Sie in einer Tabelle die Werte von <code>a<\/code> und <code>b<\/code> nach jeder Zeile. <span class='pts'>(4 Punkte)<\/span><\/p>", "loesung": "<div class=\"tw\"><table class=\"\"><tr><th>nach Zeile<\/th><th>a<\/th><th>b<\/th><\/tr><tr><td>1<\/td><td>4<\/td><td>–<\/td><\/tr><tr><td>2<\/td><td>4<\/td><td>12<\/td><\/tr><tr><td>3<\/td><td>8<\/td><td>12<\/td><\/tr><tr><td>4<\/td><td>8<\/td><td>20<\/td><\/tr><tr><td>5<\/td><td>−12<\/td><td>20<\/td><\/tr><\/table><\/div>", "kriterien": [["Zeilen 1 und 2 richtig", 1], ["Zeile 3 richtig (a = 12 − 4 = 8)", 1], ["Zeile 4 richtig (b = 12 + 8 = 20)", 1], ["Zeile 5 richtig (a = 8 − 20 = −12)", 1]], "nachher": ""}]}]}</script>
+<script>
+// ---------- Daten und Fortschritt ----------
+const D = JSON.parse(document.getElementById('daten').textContent);
+const KEY = 'ef-klausurtraining-' + D.id;
+let erledigt = {};
+try { erledigt = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { erledigt = {}; }
+function speichern(){ try { localStorage.setItem(KEY, JSON.stringify(erledigt)); } catch (e) {} }
+function el(tag, cls, inner){ const e=document.createElement(tag); if(cls) e.className=cls; if(inner!==undefined) e.innerHTML=inner; return e; }
+function norm(s){
+  s = String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+  if (s==='wahr') s='true'; if (s==='falsch') s='false';
+  return s;
+}
+function gleich(eingabe, loesungen){
+  const a = norm(eingabe); if (a==='') return false;
+  return loesungen.some(l => { const b = norm(l);
+    if (a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b);
+    return !isNaN(x) && !isNaN(y) && /^-?[\d.]+$/.test(a) && /^-?[\d.]+$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function fertig(id){
+  if (!erledigt[id]) { erledigt[id]=true; speichern(); }
+  const b=document.querySelector('[data-badge="'+id+'"]'); if(b){ b.textContent='✓ erledigt'; b.classList.add('ok'); }
+  aktualisieren();
+}
+function aktualisieren(){
+  let alle=0, fer=0;
+  D.teile.forEach((t,i)=>{
+    const ids=t.aufgaben.map(a=>a.id); const n=ids.filter(x=>erledigt[x]).length;
+    alle+=ids.length; fer+=n;
+    const b=document.getElementById('nav'+i);
+    b.querySelector('.st').textContent = n===ids.length ? '✓ fertig' : n+' von '+ids.length+' erledigt';
+    b.classList.toggle('fertig', n===ids.length);
+  });
+  document.getElementById('gesamt').classList.toggle('show', fer===alle);
+}
+function kopf(a, nummer){
+  const h=el('div','thead');
+  h.appendChild(el('div','tnum', nummer + (a.titel? ' · '+a.titel : '')));
+  const b=el('span','badge'+(erledigt[a.id]?' ok':''), erledigt[a.id]?'✓ erledigt':'offen'); b.dataset.badge=a.id; h.appendChild(b);
+  return h;
+}
+function feedback(){ return el('div','fb'); }
+function zeige(fb, art, text){ fb.className='fb show '+art; fb.innerHTML=text; }
+
+// ---------- Aufgabentypen ----------
+const TYP = {};
+
+TYP.lesen = function(a, box){
+  const b=el('button','btn sec', erledigt[a.id]?'✓ Gelesen':'Ich habe die Erklärung gelesen ✓');
+  b.onclick=()=>{ b.textContent='✓ Gelesen'; fertig(a.id); };
+  box.appendChild(b);
+};
+
+TYP.mc = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const opts=el('div','opts'); const fb=feedback();
+  a.optionen.forEach(o=>{
+    const b=el('button','opt', o.t);
+    b.onclick=()=>{
+      if (o.ok){ b.classList.add('right'); b.innerHTML='✓ '+o.t;
+        opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Richtig.</b> '+(o.fb||'')); fertig(a.id);
+      } else { b.classList.add('wrong'); b.innerHTML='✗ '+o.t; b.disabled=true;
+        zeige(fb,'bad','<b>Nicht ganz.</b> '+(o.fb||'')+' Versuch es noch einmal.'); }
+    };
+    opts.appendChild(b);
+  });
+  box.appendChild(opts); box.appendChild(fb);
+};
+
+function pruefKnoepfe(box, pruefen, loesungZeigen){
+  const zeile=el('div');
+  const b1=el('button','btn','Prüfen'); const b2=el('button','btn sec','Lösung zeigen');
+  b2.style.display='none'; let versuche=0;
+  b1.onclick=()=>{ const ok=pruefen(); if(!ok){ versuche++; if(versuche>=2) b2.style.display='inline-block'; } };
+  b2.onclick=()=>{ loesungZeigen(); b2.style.display='none'; };
+  zeile.appendChild(b1); zeile.appendChild(b2); box.appendChild(zeile);
+}
+
+TYP.zuordnen = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const wahl=[]; const zeilen=[];
+  a.items.forEach((it,i)=>{
+    const r=el('div','cls-row'); r.appendChild(el('div','it', it.t));
+    const ch=el('div','ch');
+    (it.optionen||a.optionen).forEach(o=>{
+      const c=el('button','chip', o);
+      c.onclick=()=>{ wahl[i]=o; ch.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); r.classList.remove('right','wrong'); };
+      ch.appendChild(c);
+    });
+    r.appendChild(ch); r.appendChild(el('div','rf', it.fb||'Das passt noch nicht.'));
+    box.appendChild(r); zeilen.push(r);
+  });
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    if (a.items.some((_,i)=>!wahl[i])){ zeige(fb,'neutral','Wähle zuerst in jeder Zeile eine Antwort.'); return true; }
+    let alle=true;
+    a.items.forEach((it,i)=>{ const ok=wahl[i]===it.a; alle=alle&&ok; zeilen[i].classList.toggle('right',ok); zeilen[i].classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Zeilen stimmen noch nicht. Lies den Hinweis darunter.');
+    return alle;
+  }, ()=>{
+    a.items.forEach((it,i)=>{ wahl[i]=it.a; const ch=zeilen[i].querySelectorAll('.chip');
+      ch.forEach(c=>c.classList.toggle('sel', c.textContent===it.a)); zeilen[i].classList.remove('wrong'); zeilen[i].classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.tabelle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const tw=el('div','tw'); const t=el('table','trace');
+  const kopfz=el('tr'); a.spalten.forEach(s=>kopfz.appendChild(el('th','',s))); t.appendChild(kopfz);
+  const felder=[];
+  a.zeilen.forEach(z=>{
+    const tr=el('tr');
+    z.forEach(c=>{
+      if (typeof c==='string'){ tr.appendChild(el('td','given',c)); return; }
+      const td=el('td'); let f;
+      if (c.opts){ f=el('select'); f.appendChild(el('option','','– wählen –')); f.firstChild.value='';
+        c.opts.forEach(o=>{ const op=el('option','',o); op.value=o; f.appendChild(op); }); }
+      else { f=el('input'); f.type='text'; f.autocomplete='off'; f.setAttribute('autocapitalize','off'); f.spellcheck=false; }
+      f.oninput=()=>td.classList.remove('right','wrong');
+      td.appendChild(f); tr.appendChild(td); felder.push({td, f, c});
+    });
+    t.appendChild(tr);
+  });
+  tw.appendChild(t); box.appendChild(tw);
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    let alle=true;
+    felder.forEach(x=>{ const ok=gleich(x.f.value, [x.c.a].concat(x.c.alt||[])); alle=alle&&ok;
+      x.td.classList.toggle('right',ok); x.td.classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Felder stimmen noch nicht. '+(a.tipp? '<br><b>Tipp:</b> '+a.tipp : ''));
+    return alle;
+  }, ()=>{
+    felder.forEach(x=>{ x.f.value=x.c.a; x.td.classList.remove('wrong'); x.td.classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung eingetragen.</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.fehler = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const bl=el('div','buglines'); const fb=feedback();
+  a.zeilen.forEach((z,i)=>{
+    const b=el('button','bugl'); b.innerHTML='<span class="no">'+(i+1)+'</span>'+z;
+    b.onclick=()=>{
+      if (i===a.richtig){ b.classList.add('right'); bl.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Gefunden!</b> '+a.erklaerung); fertig(a.id); }
+      else { b.classList.add('wrong'); zeige(fb,'bad',((a.hinweise||{})[i+1]||'Diese Zeile ist in Ordnung.')+' Such weiter.'); }
+    };
+    bl.appendChild(b);
+  });
+  box.appendChild(bl); box.appendChild(fb);
+};
+
+TYP.puzzle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  // feste, gemischte Reihenfolge (gleiche Ansicht für alle)
+  const alle=a.loesung.concat(a.ablenker||[]).map((t,i)=>({t, i}));
+  const pool=a.reihenfolge.map(k=>alle[k]); const antwort=[];
+  const wrap=el('div','pars');
+  const l=el('div'); l.appendChild(el('h4','','Zeilen (antippen zum Einfügen)')); const lp=el('div','plist'); l.appendChild(lp);
+  const r=el('div'); r.appendChild(el('h4','','Dein Quelltext (antippen zum Entfernen)')); const rp=el('div','plist ans'); r.appendChild(rp);
+  wrap.appendChild(l); wrap.appendChild(r); box.appendChild(wrap);
+  function zeichnen(){
+    lp.innerHTML=''; rp.innerHTML='';
+    pool.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ antwort.push(pool.splice(k,1)[0]); zeichnen(); }; lp.appendChild(b); });
+    antwort.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ pool.push(antwort.splice(k,1)[0]); zeichnen(); }; rp.appendChild(b); });
+    if (!pool.length) lp.appendChild(el('div','', '<span style="color:var(--muted);font-size:15px">Alle Zeilen verteilt.</span>'));
+  }
+  zeichnen();
+  function kanon(liste){ const x=liste.map(z=>z.trim()); (a.tauschbar||[]).forEach(g=>{ const s=g.map(k=>x[k]).sort(); g.forEach((k,j)=>x[k]=s[j]); }); return x; }
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    const ist=antwort.map(z=>z.t), soll=a.loesung;
+    const abl=antwort.some(z=>z.i>=a.loesung.length);
+    if (ist.length===soll.length && !abl){
+      const k1=kanon(ist), k2=kanon(soll);
+      if (k1.every((x,i)=>x===k2[i])){ zeige(fb,'ok','<b>Richtig zusammengesetzt.</b> '+(a.erklaerung||'')); fertig(a.id); return true; }
+    }
+    let n=0; const k1=kanon(ist.concat(Array(Math.max(0,soll.length-ist.length)).fill('')).slice(0,soll.length)), k2=kanon(soll);
+    while(n<ist.length && n<soll.length && ist[n].trim()===soll[n].trim()) n++;
+    let msg='Noch nicht richtig. ';
+    if (abl) msg+='Mindestens eine Zeile gehört nicht in die Lösung. ';
+    else if (ist.length<soll.length) msg+='Es fehlen noch Zeilen. ';
+    msg+= n>0 ? 'Die ersten '+n+' Zeilen stimmen.' : 'Schon die erste Zeile stimmt nicht.';
+    zeige(fb,'bad',msg); return false;
+  }, ()=>{
+    pool.length=0; antwort.length=0; a.loesung.forEach((t,i)=>antwort.push({t,i}));
+    alle.slice(a.loesung.length).forEach(z=>pool.push(z)); zeichnen();
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.papier = function(a, box){
+  box.classList.add('paper');
+  const au=el('div','aufg', a.aufgabe); box.appendChild(au);
+  box.appendChild(el('div','hint','✍️ Löse die Aufgabe <b>auf Papier</b>, so wie in der Klausur – ohne nachzuschauen. Erst wenn du fertig bist, deckst du die Lösung auf und bewertest dich selbst.'));
+  const b=el('button','btn','Ich bin fertig – Lösung aufdecken'); box.appendChild(b);
+  const sol=el('div','sol'); sol.innerHTML='<h3>Musterlösung</h3>'+a.loesung+'<h3>Bewerte dich selbst</h3>';
+  const k=el('div','krit'); let summe=0; const max=a.kriterien.reduce((s,x)=>s+x[1],0);
+  const sm=el('div','sum','Du hast 0 von '+max+' Punkten.');
+  a.kriterien.forEach(x=>{
+    const lb=el('label'); const cb=el('input'); cb.type='checkbox';
+    cb.onchange=()=>{ summe+= cb.checked? x[1] : -x[1]; sm.textContent='Du hast '+summe+' von '+max+' Punkten.'; };
+    lb.appendChild(cb); lb.appendChild(el('span','',x[0])); lb.appendChild(el('span','kp', x[1]+(x[1]===1?' Punkt':' Punkte'))); k.appendChild(lb);
+  });
+  sol.appendChild(k); sol.appendChild(sm);
+  if (a.nachher) sol.appendChild(el('div','box info', a.nachher));
+  box.appendChild(sol);
+  b.onclick=()=>{ sol.classList.add('show'); b.style.display='none'; fertig(a.id); };
+};
+
+// ---------- Seite aufbauen ----------
+const NAMEN = {mc:'Frage', zuordnen:'Aufgabe', tabelle:'Aufgabe', fehler:'Aufgabe', puzzle:'Aufgabe', papier:'Klausuraufgabe', lesen:''};
+D.teile.forEach((t,i)=>{
+  const s=document.getElementById('teil'+i);
+  let nr=0, nrM=0;
+  t.aufgaben.forEach(a=>{
+    if (a.typ==='lesen'){ const c=document.getElementById('lesen'+i); TYP.lesen(a,c); return; }
+    const card = s.querySelector('.aufgabenliste');
+    const box=el('div','task'); box.id=a.id;
+    const n = a.typ==='mc' ? 'Frage '+(++nrM) : (NAMEN[a.typ]+' '+(++nr));
+    box.appendChild(kopf(a, n)); TYP[a.typ](a, box); card.appendChild(box);
+  });
+  document.getElementById('nav'+i).onclick=()=>s.scrollIntoView({behavior:'smooth'});
+});
+aktualisieren();
+</script>
+</body>
+</html>

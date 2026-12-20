@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Methoden mit Rückgabe · Klausurtraining IF EF</title>
+<style>
+:root{
+ --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5b6274; --line:#e2e0d8; --line2:#cfccc2;
+ --accent:#2459a6; --accent-soft:#e4ecf8;
+ --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3261e; --bad-soft:#fde8e6; --warn:#8a5300; --warn-soft:#fff3dc;
+ --code-bg:#f3f4f7; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.06),0 2px 8px rgba(28,34,48,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 80px}
+header.top{background:var(--accent);color:#fff;padding:14px 0 18px}
+header.top .wrap{padding-bottom:0}
+header.top a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header.top h1{margin:6px 0 2px;font-size:26px;line-height:1.25}
+header.top .sub{opacity:.9;font-size:15px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
+nav.steps .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav.steps button{flex:1 0 auto;min-height:48px;border:2px solid var(--line2);background:#fff;border-radius:12px;
+ font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+nav.steps button .st{display:block;font-size:13px;color:var(--muted)}
+nav.steps button.fertig{border-color:var(--ok);background:var(--ok-soft)}
+nav.steps button.fertig .st{color:var(--ok);font-weight:600}
+section.part{scroll-margin-top:80px;margin-top:26px}
+section.part>h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.part>h2 .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+ background:var(--accent);color:#fff;font-size:18px;flex:0 0 auto}
+section.part>.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:19px}
+.goals{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.goals ul{margin:6px 0 0;padding-left:22px}
+.hint{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:16px;margin-top:12px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;
+ font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;font-size:15.5px;line-height:1.5;margin:10px 0}
+pre.code .ln{display:block;white-space:pre}
+pre.code .ln.mark{background:#fff3c4}
+pre.code .no{display:inline-block;width:2.2em;color:#9aa0ac;user-select:none}
+pre.code .k{color:#7a2e9d;font-weight:600} pre.code .c{color:#5d7a5d} pre.code .s{color:#a34a12} pre.code .n{color:#1f5fae}
+code{font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;background:var(--code-bg);border-radius:5px;padding:1px 5px;font-size:.93em}
+.uml{display:inline-block;border:2px solid var(--ink);background:#fff;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15px;min-width:230px;margin:8px 0;vertical-align:top}
+.uml .uh{text-align:center;font-weight:700;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.uml .ub{padding:6px 10px;border-bottom:2px solid var(--ink)} .uml .ub:last-child{border-bottom:0}
+.uml.obj{border-radius:12px} .uml.obj .uh{font-weight:600}
+.side{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.side>div{flex:1 1 280px;min-width:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0}
+.box .bt{font-weight:700;margin-bottom:4px}
+.box.merke{background:var(--accent-soft);border-left:5px solid var(--accent)}
+.box.info{background:#f0f0ec;border-left:5px solid var(--line2)}
+.box.achtung{background:var(--warn-soft);border-left:5px solid var(--warn)}
+.box p:first-of-type{margin-top:0} .box p:last-child{margin-bottom:0}
+.video{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fafaf7}
+.video .vi{font-size:26px;line-height:1}
+.video a{font-weight:600}
+.video .vh{font-size:15px;color:var(--muted)}
+.task{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.task:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tnum{font-weight:700;color:var(--accent)}
+.badge{font-size:13px;border-radius:20px;padding:2px 10px;background:#eceae3;color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.opt{min-height:48px;text-align:left;font:inherit;padding:8px 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt code{background:transparent;padding:0}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.fb{border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#174d2f}
+.fb.bad{background:var(--bad-soft);color:#7d1a14}
+.fb.neutral{background:#f0f0ec}
+.btn{min-height:48px;font:inherit;font-weight:600;padding:8px 18px;border-radius:12px;border:2px solid var(--accent);
+ background:var(--accent);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.cls-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.cls-row .it{flex:1 1 260px;min-width:0}
+.cls-row .it pre.code{margin:0}
+.cls-row .ch{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;font:inherit;font-size:15px;padding:6px 12px;border:2px solid var(--line2);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cls-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.cls-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.cls-row .rf{flex-basis:100%;font-size:15px;color:#7d1a14;display:none}
+.cls-row.wrong .rf{display:block}
+table.trace input,table.trace select{font:inherit;font-family:ui-monospace,Consolas,Menlo,monospace;width:100%;min-width:80px;min-height:42px;
+ border:2px solid var(--line2);border-radius:8px;padding:4px 8px;background:#fffef5}
+table.trace td.given{font-family:ui-monospace,Consolas,Menlo,monospace;background:#f7f7f4}
+table.trace td.right input,table.trace td.right select{border-color:var(--ok);background:var(--ok-soft)}
+table.trace td.wrong input,table.trace td.wrong select{border-color:var(--bad);background:var(--bad-soft)}
+.buglines{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;background:var(--code-bg)}
+.bugl{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e7ec;background:transparent;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15.5px;white-space:pre;padding:7px 10px;min-height:40px;cursor:pointer;color:var(--ink)}
+.bugl:last-child{border-bottom:0}
+.bugl .no{display:inline-block;width:2.2em;color:#9aa0ac}
+.bugl.right{background:var(--ok-soft);outline:2px solid var(--ok)}
+.bugl.wrong{background:var(--bad-soft)}
+.pars{display:flex;flex-wrap:wrap;gap:14px}
+.pars>div{flex:1 1 300px;min-width:0}
+.pars h4{margin:6px 0;font-size:15px;color:var(--muted)}
+.plist{min-height:60px;border:2px dashed var(--line2);border-radius:12px;padding:6px;background:#fff}
+.pl{display:block;width:100%;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;white-space:pre;
+ border:1px solid var(--line2);border-radius:8px;background:var(--code-bg);padding:7px 10px;margin:4px 0;min-height:40px;cursor:pointer;color:var(--ink);overflow-x:auto}
+.plist.ans .pl{background:#fffef5}
+.paper .aufg{border-left:5px solid var(--accent);padding-left:14px}
+.paper .pts{font-weight:700;white-space:nowrap}
+.sol{display:none;margin-top:12px;border-top:2px dashed var(--line2);padding-top:10px}
+.sol.show{display:block}
+.krit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.krit input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+.krit .kp{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:8px}
+.sum{font-weight:700;margin-top:8px;font-size:18px}
+.donebar{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--ok-soft);color:#174d2f;display:none}
+.donebar.show{display:block}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+@media (max-width:560px){ header.top h1{font-size:22px} nav.steps button{font-size:14px} .card{padding:14px 12px} }
+
+:root{--accent:#2e7d4f;--accent-soft:#e3f2e8}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="index.html">← Übersicht Klausurtraining</a>
+<h1>Methoden mit Rückgabe</h1>
+<div class="sub">Station 5 von 6 · Informatik EF · Klausurtraining Programmieren</div>
+</div></header>
+<nav class="steps"><div class="wrap"><button id="nav0">① Verstehen<span class="st"></span></button><button id="nav1">② Prüfen<span class="st"></span></button><button id="nav2">③ Üben<span class="st"></span></button><button id="nav3">④ Klausurtraining<span class="st"></span></button></div></nav>
+<main class="wrap">
+<div class="goals"><b>Danach kannst du …</b><ul><li>Aufträge und Anfragen unterscheiden,</li><li>Anfragen mit den Rückgabetypen int, double und boolean implementieren,</li><li>Fehler durch Ganzzahldivision erkennen und vermeiden und Fehlermeldungen zu return erklären.</li></ul>
+<div class="hint">So arbeitest du: Lies ① und schau dir bei Bedarf ein Video an. Prüfe dich mit ②, übe mit ③ und schreib zum Schluss ④ auf Papier wie in der Klausur. Fühlst du dich sicher? Dann spring direkt zu ④.</div></div>
+<section class="part" id="teil0"><h2><span class="num">1</span>Verstehen</h2><p class="lead">Diese Methoden kennst du aus der Selbstlernstunde „Wie voll ist der Akku?“.</p><div class="card"><h3>Aufträge und Anfragen</h3><div class="tw"><table class=""><tr><th></th><th>Auftrag</th><th>Anfrage</th></tr><tr><td>Was tut die Methode?</td><td>Das Objekt tut etwas oder ändert seinen Zustand.</td><td>Das Objekt liefert einen Wert und ändert nichts.</td></tr><tr><td>Rückgabetyp</td><td><code>void</code></td><td>der Datentyp des gelieferten Werts, z. B. <code>int</code>, <code>double</code>, <code>boolean</code></td></tr><tr><td>Beispiele</td><td><code>fahren()</code>, <code>laden(int pMenge)</code></td><td><code>getAkkustand()</code>, <code>istAkkuLeer()</code></td></tr><tr><td>im Klassendiagramm</td><td><code>+ fahren()</code></td><td><code>+ getAkkustand() : int</code></td></tr></table></div><h3>So ist eine Anfrage aufgebaut</h3><div class="side"><div><pre class="code"><span class="ln"><span class="c">// liefert den aktuellen Akkustand</span></span><span class="ln"><span class="k">public</span> <span class="k">int</span> getAkkustand()</span><span class="ln">{</span><span class="ln">    <span class="k">return</span> akkustand;</span><span class="ln">}</span></pre></div><div><p>Statt <code>void</code> steht der <b>Rückgabetyp</b> vor dem Namen. Mit <code>return</code> liefert die Methode einen Wert an den Aufrufer zurück – danach ist die Methode sofort beendet. Rufst du die Methode in Greenfoot per Rechtsklick auf, zeigt ein Fenster den zurückgegebenen Wert.</p></div></div><h3>Anfragen mit boolean</h3><div class="side"><div><pre class="code"><span class="ln"><span class="c">// liefert true, wenn der Akku leer ist</span></span><span class="ln"><span class="k">public</span> <span class="k">boolean</span> istAkkuLeer()</span><span class="ln">{</span><span class="ln">    <span class="k">return</span> akkustand &lt; tempo;</span><span class="ln">}</span></pre></div><div><pre class="code"><span class="ln"><span class="k">public</span> <span class="k">boolean</span> istAkkuLeer()</span><span class="ln">{</span><span class="ln">    <span class="k">if</span> (akkustand &lt; tempo)</span><span class="ln">    {</span><span class="ln">        <span class="k">return</span> <span class="k">true</span>;</span><span class="ln">    }</span><span class="ln">    <span class="k">else</span></span><span class="ln">    {</span><span class="ln">        <span class="k">return</span> <span class="k">false</span>;</span><span class="ln">    }</span><span class="ln">}</span></pre></div></div><p>Beide Fassungen sind richtig. Die linke ist kürzer: Der Vergleich <code>akkustand &lt; tempo</code> ist selbst schon <code>true</code> oder <code>false</code> – genau das wird zurückgegeben.</p><h3>Vorsicht beim Teilen mit int</h3><p>Teilt man zwei ganze Zahlen (int), ist das Ergebnis wieder eine ganze Zahl. Der Rest fällt einfach weg: <code>7 / 2</code> ergibt 3, <code>1500 / 3000</code> ergibt 0.</p><div class="side"><div><pre class="code"><span class="ln"><span class="c">// FALSCH: liefert fast immer 0.0</span></span><span class="ln"><span class="k">public</span> <span class="k">double</span> getAkkuProzent()</span><span class="ln">{</span><span class="ln">    <span class="k">return</span> akkustand / kapazitaet * <span class="n">100</span>;</span><span class="ln">}</span></pre></div><div><pre class="code"><span class="ln"><span class="c">// RICHTIG</span></span><span class="ln"><span class="k">public</span> <span class="k">double</span> getAkkuProzent()</span><span class="ln">{</span><span class="ln">    <span class="k">return</span> akkustand * <span class="n">100.0</span> / kapazitaet;</span><span class="ln">}</span></pre></div></div><p>Links: Bei 1500 von 3000 rechnet Java zuerst 1500 / 3000 = 0 (int!), dann 0 · 100 = 0. Rechts macht <code>100.0</code> die Rechnung zu einer Kommazahl-Rechnung: 1500 · 100.0 = 150000.0, geteilt durch 3000 ergibt 50.0.</p><div class="box achtung"><div class="bt">⚠️ Reihenfolge beachten</div><p><code>akkustand / kapazitaet * 100.0</code> ist immer noch falsch: Die Division kommt zuerst und ist schon 0. Die Kommazahl muss vor der Division ins Spiel kommen.</p></div><h3>Anfragen benutzen</h3><p>Eine Anfrage kann man überall dort verwenden, wo ein Wert gebraucht wird – zum Beispiel in einer Bedingung oder in einer Rechnung:</p><pre class="code"><span class="ln"><span class="k">if</span> (istAkkuLeer())</span><span class="ln">{</span><span class="ln">    laden(<span class="n">500</span>);</span><span class="ln">}</span></pre><h3>Zwei typische Fehlermeldungen</h3><div class="tw"><table class=""><tr><th>Meldung</th><th>Ursache</th></tr><tr><td><code>missing return statement</code></td><td>Die Methode hat einen Rückgabetyp (z. B. int), aber es fehlt <code>return</code>.</td></tr><tr><td><code>incompatible types: unexpected return value</code></td><td>Die Methode ist <code>void</code>, liefert aber mit <code>return</code> einen Wert zurück.</td></tr></table></div><h3>Videos zum Thema (freiwillig)</h3><div class="video"><div class="vi">🎬</div><div><a href="https://studyflix.de/informatik/java-methoden-1901" target="_blank" rel="noopener">Studyflix: Java Methoden</a><div class="vh">Wichtig für dich ist der Teil zu Rückgabetyp und <code>return</code>. Im Video steht oft <code>static</code> vor den Methoden und es gibt eine main-Methode – das brauchen wir in Greenfoot nicht.</div></div></div><div id="lesen0"></div></div></section>
+<section class="part" id="teil1"><h2><span class="num">2</span>Prüfen</h2><p class="lead">Kurze Fragen mit sofortiger Rückmeldung.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil2"><h2><span class="num">3</span>Üben</h2><p class="lead">Interaktive Aufgaben. Nach zwei falschen Versuchen kannst du dir die Lösung anzeigen lassen.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil3"><h2><span class="num">4</span>Klausurtraining auf Papier</h2><p class="lead">Aufgaben im Klausurformat. Du schreibst auf Papier und bewertest dich danach selbst.</p><div class="card aufgabenliste"></div></section>
+<div class="donebar" id="gesamt">🎉 Du hast alle Teile dieser Station erledigt. Zurück zur <a href="index.html">Übersicht</a>.</div>
+<footer>Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt.</footer>
+</main>
+<script type="application/json" id="daten">{"id": "s5", "teile": [{"aufgaben": [{"id": "s5-lesen", "typ": "lesen"}]}, {"aufgaben": [{"id": "s5-q1", "typ": "mc", "titel": "", "frage": "Welche Methode ist eine <b>Anfrage<\/b>?", "optionen": [{"t": "<code>public void fressen()<\/code>", "ok": false, "fb": "void heißt: kein Rückgabewert – das ist ein Auftrag."}, {"t": "<code>public void laden(int pMenge)<\/code>", "ok": false, "fb": "Ein Parameter macht noch keine Anfrage. void → Auftrag."}, {"t": "<code>public int getHunger()<\/code>", "ok": true, "fb": "Sie liefert eine Zahl zurück."}, {"t": "<code>public void schwimmen()<\/code>", "ok": false, "fb": "void → Auftrag."}]}, {"id": "s5-q2", "typ": "mc", "titel": "", "frage": "Was ergibt <code>7 / 2<\/code>, wenn beide Zahlen vom Typ int sind?", "optionen": [{"t": "3.5", "ok": false, "fb": "Bei zwei int-Zahlen ist das Ergebnis wieder int."}, {"t": "4", "ok": false, "fb": "Java rundet nicht – der Rest fällt weg."}, {"t": "3", "ok": true, "fb": "Der Rest fällt weg."}, {"t": "eine Fehlermeldung", "ok": false, "fb": "Die Rechnung ist erlaubt."}]}, {"id": "s5-q3", "typ": "mc", "titel": "", "frage": "Welche Fehlermeldung erzeugt diese Methode?<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">int<\/span> getTempo()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    tempo = <span class=\"n\">5<\/span>;<\/span><span class=\"ln\">}<\/span><\/pre>", "optionen": [{"t": "<code>incompatible types: unexpected return value<\/code>", "ok": false, "fb": "Diese Meldung kommt, wenn eine void-Methode einen Wert zurückgibt."}, {"t": "<code>missing return statement<\/code>", "ok": true, "fb": "Die Methode verspricht ein int, gibt aber nichts zurück."}, {"t": "keine – die Methode ist in Ordnung", "ok": false, "fb": "Laut Kopf muss die Methode eine Zahl liefern."}]}, {"id": "s5-q4", "typ": "mc", "titel": "", "frage": "<code>fuellstand<\/code> und <code>kapazitaet<\/code> haben beide den Wert 20. Was liefert diese Methode?<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">boolean<\/span> istVoll()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> fuellstand &gt;= kapazitaet;<\/span><span class=\"ln\">}<\/span><\/pre>", "optionen": [{"t": "<code>false<\/code>", "ok": false, "fb": "20 >= 20 ist wahr."}, {"t": "<code>20<\/code>", "ok": false, "fb": "Der Rückgabetyp ist boolean – es kommt true oder false heraus."}, {"t": "<code>true<\/code>", "ok": true, "fb": "Der Vergleich 20 >= 20 ist wahr."}, {"t": "eine Fehlermeldung", "ok": false, "fb": "Ein Vergleich liefert true oder false – das passt zu boolean."}]}, {"id": "s5-q5", "typ": "mc", "titel": "", "frage": "Welche Rechnung liefert für <code>akkustand = 1500<\/code> und <code>kapazitaet = 3000<\/code> (beide int) den Wert 50.0?", "optionen": [{"t": "<code>akkustand / kapazitaet * 100.0<\/code>", "ok": false, "fb": "Die Division kommt zuerst: 1500 / 3000 = 0 (int). 0 · 100.0 = 0.0."}, {"t": "<code>akkustand * 100.0 / kapazitaet<\/code>", "ok": true, "fb": "1500 · 100.0 = 150000.0; geteilt durch 3000 ergibt 50.0."}, {"t": "<code>akkustand / kapazitaet * 100<\/code>", "ok": false, "fb": "1500 / 3000 = 0, also 0."}]}]}, {"aufgaben": [{"id": "s5-t1", "typ": "zuordnen", "titel": "", "frage": "Auftrag oder Anfrage?", "optionen": ["Auftrag", "Anfrage"], "items": [{"t": "<code>public void fahren()<\/code>", "a": "Auftrag", "fb": "void – kein Rückgabewert."}, {"t": "<code>public int getAkkustand()<\/code>", "a": "Anfrage", "fb": "liefert ein int."}, {"t": "<code>public void laden(int pMenge)<\/code>", "a": "Auftrag", "fb": "void – ändert den Zustand."}, {"t": "<code>public boolean istAkkuLeer()<\/code>", "a": "Anfrage", "fb": "liefert true oder false."}, {"t": "<code>public double getAkkuProzent()<\/code>", "a": "Anfrage", "fb": "liefert eine Kommazahl."}, {"t": "<code>public void einsteigen()<\/code>", "a": "Auftrag", "fb": "void – ändert die Zahl der Fahrgäste."}], "erklaerung": "Steht void vor dem Namen, ist es ein Auftrag. Steht ein Datentyp davor, ist es eine Anfrage."}, {"id": "s5-t2", "typ": "tabelle", "titel": "", "frage": "Der Saugroboter hat diese Anfragen:<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">int<\/span> getAkkustand()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> akkustand;<\/span><span class=\"ln\">}<\/span><span class=\"ln\"> <\/span><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">boolean<\/span> istAkkuLeer()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> akkustand &lt; tempo;<\/span><span class=\"ln\">}<\/span><span class=\"ln\"> <\/span><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">double<\/span> getAkkuProzent()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> akkustand * <span class=\"n\">100.0<\/span> / kapazitaet;<\/span><span class=\"ln\">}<\/span><\/pre>Welche Werte liefern die drei Anfragen? (Schreibe true oder false bzw. Kommazahlen mit Punkt.)", "spalten": ["akkustand", "kapazitaet", "tempo", "getAkkustand()", "istAkkuLeer()", "getAkkuProzent()"], "zeilen": [["750", "1000", "2", {"a": "750", "alt": []}, {"a": "false", "opts": ["true", "false"]}, {"a": "75.0", "alt": ["75"]}], ["1", "1000", "2", {"a": "1", "alt": []}, {"a": "true", "opts": ["true", "false"]}, {"a": "0.1", "alt": []}], ["2", "1000", "2", {"a": "2", "alt": []}, {"a": "false", "opts": ["true", "false"]}, {"a": "0.2", "alt": []}], ["300", "600", "1", {"a": "300", "alt": []}, {"a": "false", "opts": ["true", "false"]}, {"a": "50.0", "alt": ["50"]}]], "erklaerung": "Zeile 3: 2 < 2 ist falsch – mit 2 Einheiten reicht der Akku noch für genau einen Schritt.", "tipp": "istAkkuLeer() ist nur true, wenn akkustand kleiner als tempo ist."}, {"id": "s5-t3", "typ": "fehler", "titel": "", "frage": "Diese Methode liefert fast immer 0.0. <b>Tippe auf die Zeile mit dem Fehler.<\/b>", "zeilen": ["<span class=\"c\">// liefert, wie viel Prozent der Sitzplätze besetzt sind<\/span>", "<span class=\"k\">public<\/span> <span class=\"k\">double<\/span> getAuslastung()", "{", "    <span class=\"k\">return<\/span> fahrgaeste / sitzplaetze * <span class=\"n\">100<\/span>;", "}"], "richtig": 3, "erklaerung": "fahrgaeste und sitzplaetze sind int. Bei 30 / 60 rechnet Java 0 (der Rest fällt weg), 0 · 100 = 0. Richtig: <code>return fahrgaeste * 100.0 / sitzplaetze;<\/code>", "hinweise": {"2": "Der Rückgabetyp double ist richtig – es soll eine Kommazahl herauskommen."}}, {"id": "s5-t4", "typ": "puzzle", "titel": "", "frage": "Setze zwei Anfragen für den Bus zusammen: zuerst <code>getFreiePlaetze()<\/code> (liefert, wie viele Plätze noch frei sind), dann <code>istVoll()<\/code> (liefert true, wenn alle Plätze besetzt sind). Zwei Zeilen gehören nicht hinein.", "loesung": ["public int getFreiePlaetze()", "{", "    return sitzplaetze - fahrgaeste;", "}", "public boolean istVoll()", "{", "    return fahrgaeste >= sitzplaetze;", "}"], "ablenker": ["public void istVoll()", "    return fahrgaeste - sitzplaetze;"], "tauschbar": [], "reihenfolge": [2, 6, 0, 1, 5, 4, 3, 9, 8, 7], "erklaerung": "Freie Plätze = Sitzplätze minus Fahrgäste. istVoll liefert einen Wahrheitswert, deshalb boolean statt void. Auch <code>fahrgaeste == sitzplaetze<\/code> wäre hier richtig."}]}, {"aufgaben": [{"id": "s5-p1", "typ": "papier", "titel": "Anfragen für den Schulbus", "aufgabe": "<p>Die Klasse Bus aus Station 1 hat die Attribute <code>sitzplaetze<\/code>, <code>fahrgaeste<\/code> und <code>tempo<\/code> (alle int).<\/p><p>a) Implementieren Sie die Anfragen <code>getFreiePlaetze()<\/code> (Anzahl freier Plätze), <code>istVoll()<\/code> (true, wenn alle Plätze besetzt sind) und <code>getAuslastung()<\/code> (Anteil der besetzten Plätze in Prozent als Kommazahl). <span class='pts'>(6 Punkte)<\/span><\/p><p>b) Ergänzen Sie das Klassendiagramm um die drei Methoden. <span class='pts'>(2 Punkte)<\/span><\/p>", "loesung": "<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">int<\/span> getFreiePlaetze()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> sitzplaetze - fahrgaeste;<\/span><span class=\"ln\">}<\/span><span class=\"ln\"> <\/span><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">boolean<\/span> istVoll()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> fahrgaeste &gt;= sitzplaetze;<\/span><span class=\"ln\">}<\/span><span class=\"ln\"> <\/span><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">double<\/span> getAuslastung()<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">return<\/span> fahrgaeste * <span class=\"n\">100.0<\/span> / sitzplaetze;<\/span><span class=\"ln\">}<\/span><\/pre><div class=\"uml\"><div class=\"uh\">Bus<\/div><div class=\"ub\"><div>− sitzplaetze : int<\/div><div>− fahrgaeste : int<\/div><div>− tempo : int<\/div><\/div><div class=\"ub\"><div>+ Bus(pSitzplaetze : int, pTempo : int)<\/div><div>+ fahren()<\/div><div>+ einsteigen()<\/div><div>+ getFahrgaeste() : int<\/div><div>+ getFreiePlaetze() : int<\/div><div>+ istVoll() : boolean<\/div><div>+ getAuslastung() : double<\/div><\/div><\/div>", "kriterien": [["a) getFreiePlaetze mit Rückgabetyp int und richtiger Rechnung", 2], ["a) istVoll mit Rückgabetyp boolean und richtigem Vergleich (oder if/else)", 2], ["a) getAuslastung mit Rückgabetyp double", 1], ["a) getAuslastung vermeidet die Ganzzahldivision (100.0 vor der Division)", 1], ["b) drei Methoden mit + und leeren Klammern", 1], ["b) Rückgabetypen int, boolean, double hinter dem Doppelpunkt", 1]], "nachher": ""}, {"id": "s5-p2", "typ": "papier", "titel": "Warum 0.0?", "aufgabe": "<p>Ein Mitschüler implementiert <code>getAuslastung()<\/code> so:<\/p><pre class=\"code\"><span class=\"ln\"><span class=\"k\">return<\/span> fahrgaeste / sitzplaetze * <span class=\"n\">100<\/span>;<\/span><\/pre><p>Bei 30 Fahrgästen und 60 Sitzplätzen liefert die Methode 0.0. <b>Erläutern Sie dieses Ergebnis und korrigieren Sie die Zeile.<\/b> <span class='pts'>(4 Punkte)<\/span><\/p>", "loesung": "<p><code>fahrgaeste<\/code> und <code>sitzplaetze<\/code> sind vom Typ int. Bei einer Division zweier int-Werte ist das Ergebnis wieder ganzzahlig, der Rest fällt weg: 30 / 60 ergibt 0. Dann rechnet Java 0 · 100 = 0. Weil der Rückgabetyp double ist, wird daraus 0.0.<\/p><pre class=\"code\"><span class=\"ln\"><span class=\"k\">return<\/span> fahrgaeste * <span class=\"n\">100.0<\/span> / sitzplaetze;<\/span><\/pre>", "kriterien": [["erläutert, dass beide Werte int sind und deshalb ganzzahlig geteilt wird", 1], ["erläutert 30 / 60 = 0 (Rest fällt weg)", 1], ["erläutert 0 · 100 = 0 bzw. 0.0", 1], ["korrigiert mit 100.0 vor der Division", 1]], "nachher": ""}]}]}</script>
+<script>
+// ---------- Daten und Fortschritt ----------
+const D = JSON.parse(document.getElementById('daten').textContent);
+const KEY = 'ef-klausurtraining-' + D.id;
+let erledigt = {};
+try { erledigt = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { erledigt = {}; }
+function speichern(){ try { localStorage.setItem(KEY, JSON.stringify(erledigt)); } catch (e) {} }
+function el(tag, cls, inner){ const e=document.createElement(tag); if(cls) e.className=cls; if(inner!==undefined) e.innerHTML=inner; return e; }
+function norm(s){
+  s = String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+  if (s==='wahr') s='true'; if (s==='falsch') s='false';
+  return s;
+}
+function gleich(eingabe, loesungen){
+  const a = norm(eingabe); if (a==='') return false;
+  return loesungen.some(l => { const b = norm(l);
+    if (a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b);
+    return !isNaN(x) && !isNaN(y) && /^-?[\d.]+$/.test(a) && /^-?[\d.]+$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function fertig(id){
+  if (!erledigt[id]) { erledigt[id]=true; speichern(); }
+  const b=document.querySelector('[data-badge="'+id+'"]'); if(b){ b.textContent='✓ erledigt'; b.classList.add('ok'); }
+  aktualisieren();
+}
+function aktualisieren(){
+  let alle=0, fer=0;
+  D.teile.forEach((t,i)=>{
+    const ids=t.aufgaben.map(a=>a.id); const n=ids.filter(x=>erledigt[x]).length;
+    alle+=ids.length; fer+=n;
+    const b=document.getElementById('nav'+i);
+    b.querySelector('.st').textContent = n===ids.length ? '✓ fertig' : n+' von '+ids.length+' erledigt';
+    b.classList.toggle('fertig', n===ids.length);
+  });
+  document.getElementById('gesamt').classList.toggle('show', fer===alle);
+}
+function kopf(a, nummer){
+  const h=el('div','thead');
+  h.appendChild(el('div','tnum', nummer + (a.titel? ' · '+a.titel : '')));
+  const b=el('span','badge'+(erledigt[a.id]?' ok':''), erledigt[a.id]?'✓ erledigt':'offen'); b.dataset.badge=a.id; h.appendChild(b);
+  return h;
+}
+function feedback(){ return el('div','fb'); }
+function zeige(fb, art, text){ fb.className='fb show '+art; fb.innerHTML=text; }
+
+// ---------- Aufgabentypen ----------
+const TYP = {};
+
+TYP.lesen = function(a, box){
+  const b=el('button','btn sec', erledigt[a.id]?'✓ Gelesen':'Ich habe die Erklärung gelesen ✓');
+  b.onclick=()=>{ b.textContent='✓ Gelesen'; fertig(a.id); };
+  box.appendChild(b);
+};
+
+TYP.mc = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const opts=el('div','opts'); const fb=feedback();
+  a.optionen.forEach(o=>{
+    const b=el('button','opt', o.t);
+    b.onclick=()=>{
+      if (o.ok){ b.classList.add('right'); b.innerHTML='✓ '+o.t;
+        opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Richtig.</b> '+(o.fb||'')); fertig(a.id);
+      } else { b.classList.add('wrong'); b.innerHTML='✗ '+o.t; b.disabled=true;
+        zeige(fb,'bad','<b>Nicht ganz.</b> '+(o.fb||'')+' Versuch es noch einmal.'); }
+    };
+    opts.appendChild(b);
+  });
+  box.appendChild(opts); box.appendChild(fb);
+};
+
+function pruefKnoepfe(box, pruefen, loesungZeigen){
+  const zeile=el('div');
+  const b1=el('button','btn','Prüfen'); const b2=el('button','btn sec','Lösung zeigen');
+  b2.style.display='none'; let versuche=0;
+  b1.onclick=()=>{ const ok=pruefen(); if(!ok){ versuche++; if(versuche>=2) b2.style.display='inline-block'; } };
+  b2.onclick=()=>{ loesungZeigen(); b2.style.display='none'; };
+  zeile.appendChild(b1); zeile.appendChild(b2); box.appendChild(zeile);
+}
+
+TYP.zuordnen = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const wahl=[]; const zeilen=[];
+  a.items.forEach((it,i)=>{
+    const r=el('div','cls-row'); r.appendChild(el('div','it', it.t));
+    const ch=el('div','ch');
+    (it.optionen||a.optionen).forEach(o=>{
+      const c=el('button','chip', o);
+      c.onclick=()=>{ wahl[i]=o; ch.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); r.classList.remove('right','wrong'); };
+      ch.appendChild(c);
+    });
+    r.appendChild(ch); r.appendChild(el('div','rf', it.fb||'Das passt noch nicht.'));
+    box.appendChild(r); zeilen.push(r);
+  });
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    if (a.items.some((_,i)=>!wahl[i])){ zeige(fb,'neutral','Wähle zuerst in jeder Zeile eine Antwort.'); return true; }
+    let alle=true;
+    a.items.forEach((it,i)=>{ const ok=wahl[i]===it.a; alle=alle&&ok; zeilen[i].classList.toggle('right',ok); zeilen[i].classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Zeilen stimmen noch nicht. Lies den Hinweis darunter.');
+    return alle;
+  }, ()=>{
+    a.items.forEach((it,i)=>{ wahl[i]=it.a; const ch=zeilen[i].querySelectorAll('.chip');
+      ch.forEach(c=>c.classList.toggle('sel', c.textContent===it.a)); zeilen[i].classList.remove('wrong'); zeilen[i].classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.tabelle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const tw=el('div','tw'); const t=el('table','trace');
+  const kopfz=el('tr'); a.spalten.forEach(s=>kopfz.appendChild(el('th','',s))); t.appendChild(kopfz);
+  const felder=[];
+  a.zeilen.forEach(z=>{
+    const tr=el('tr');
+    z.forEach(c=>{
+      if (typeof c==='string'){ tr.appendChild(el('td','given',c)); return; }
+      const td=el('td'); let f;
+      if (c.opts){ f=el('select'); f.appendChild(el('option','','– wählen –')); f.firstChild.value='';
+        c.opts.forEach(o=>{ const op=el('option','',o); op.value=o; f.appendChild(op); }); }
+      else { f=el('input'); f.type='text'; f.autocomplete='off'; f.setAttribute('autocapitalize','off'); f.spellcheck=false; }
+      f.oninput=()=>td.classList.remove('right','wrong');
+      td.appendChild(f); tr.appendChild(td); felder.push({td, f, c});
+    });
+    t.appendChild(tr);
+  });
+  tw.appendChild(t); box.appendChild(tw);
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    let alle=true;
+    felder.forEach(x=>{ const ok=gleich(x.f.value, [x.c.a].concat(x.c.alt||[])); alle=alle&&ok;
+      x.td.classList.toggle('right',ok); x.td.classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Felder stimmen noch nicht. '+(a.tipp? '<br><b>Tipp:</b> '+a.tipp : ''));
+    return alle;
+  }, ()=>{
+    felder.forEach(x=>{ x.f.value=x.c.a; x.td.classList.remove('wrong'); x.td.classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung eingetragen.</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.fehler = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const bl=el('div','buglines'); const fb=feedback();
+  a.zeilen.forEach((z,i)=>{
+    const b=el('button','bugl'); b.innerHTML='<span class="no">'+(i+1)+'</span>'+z;
+    b.onclick=()=>{
+      if (i===a.richtig){ b.classList.add('right'); bl.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Gefunden!</b> '+a.erklaerung); fertig(a.id); }
+      else { b.classList.add('wrong'); zeige(fb,'bad',((a.hinweise||{})[i+1]||'Diese Zeile ist in Ordnung.')+' Such weiter.'); }
+    };
+    bl.appendChild(b);
+  });
+  box.appendChild(bl); box.appendChild(fb);
+};
+
+TYP.puzzle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  // feste, gemischte Reihenfolge (gleiche Ansicht für alle)
+  const alle=a.loesung.concat(a.ablenker||[]).map((t,i)=>({t, i}));
+  const pool=a.reihenfolge.map(k=>alle[k]); const antwort=[];
+  const wrap=el('div','pars');
+  const l=el('div'); l.appendChild(el('h4','','Zeilen (antippen zum Einfügen)')); const lp=el('div','plist'); l.appendChild(lp);
+  const r=el('div'); r.appendChild(el('h4','','Dein Quelltext (antippen zum Entfernen)')); const rp=el('div','plist ans'); r.appendChild(rp);
+  wrap.appendChild(l); wrap.appendChild(r); box.appendChild(wrap);
+  function zeichnen(){
+    lp.innerHTML=''; rp.innerHTML='';
+    pool.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ antwort.push(pool.splice(k,1)[0]); zeichnen(); }; lp.appendChild(b); });
+    antwort.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ pool.push(antwort.splice(k,1)[0]); zeichnen(); }; rp.appendChild(b); });
+    if (!pool.length) lp.appendChild(el('div','', '<span style="color:var(--muted);font-size:15px">Alle Zeilen verteilt.</span>'));
+  }
+  zeichnen();
+  function kanon(liste){ const x=liste.map(z=>z.trim()); (a.tauschbar||[]).forEach(g=>{ const s=g.map(k=>x[k]).sort(); g.forEach((k,j)=>x[k]=s[j]); }); return x; }
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    const ist=antwort.map(z=>z.t), soll=a.loesung;
+    const abl=antwort.some(z=>z.i>=a.loesung.length);
+    if (ist.length===soll.length && !abl){
+      const k1=kanon(ist), k2=kanon(soll);
+      if (k1.every((x,i)=>x===k2[i])){ zeige(fb,'ok','<b>Richtig zusammengesetzt.</b> '+(a.erklaerung||'')); fertig(a.id); return true; }
+    }
+    let n=0; const k1=kanon(ist.concat(Array(Math.max(0,soll.length-ist.length)).fill('')).slice(0,soll.length)), k2=kanon(soll);
+    while(n<ist.length && n<soll.length && ist[n].trim()===soll[n].trim()) n++;
+    let msg='Noch nicht richtig. ';
+    if (abl) msg+='Mindestens eine Zeile gehört nicht in die Lösung. ';
+    else if (ist.length<soll.length) msg+='Es fehlen noch Zeilen. ';
+    msg+= n>0 ? 'Die ersten '+n+' Zeilen stimmen.' : 'Schon die erste Zeile stimmt nicht.';
+    zeige(fb,'bad',msg); return false;
+  }, ()=>{
+    pool.length=0; antwort.length=0; a.loesung.forEach((t,i)=>antwort.push({t,i}));
+    alle.slice(a.loesung.length).forEach(z=>pool.push(z)); zeichnen();
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.papier = function(a, box){
+  box.classList.add('paper');
+  const au=el('div','aufg', a.aufgabe); box.appendChild(au);
+  box.appendChild(el('div','hint','✍️ Löse die Aufgabe <b>auf Papier</b>, so wie in der Klausur – ohne nachzuschauen. Erst wenn du fertig bist, deckst du die Lösung auf und bewertest dich selbst.'));
+  const b=el('button','btn','Ich bin fertig – Lösung aufdecken'); box.appendChild(b);
+  const sol=el('div','sol'); sol.innerHTML='<h3>Musterlösung</h3>'+a.loesung+'<h3>Bewerte dich selbst</h3>';
+  const k=el('div','krit'); let summe=0; const max=a.kriterien.reduce((s,x)=>s+x[1],0);
+  const sm=el('div','sum','Du hast 0 von '+max+' Punkten.');
+  a.kriterien.forEach(x=>{
+    const lb=el('label'); const cb=el('input'); cb.type='checkbox';
+    cb.onchange=()=>{ summe+= cb.checked? x[1] : -x[1]; sm.textContent='Du hast '+summe+' von '+max+' Punkten.'; };
+    lb.appendChild(cb); lb.appendChild(el('span','',x[0])); lb.appendChild(el('span','kp', x[1]+(x[1]===1?' Punkt':' Punkte'))); k.appendChild(lb);
+  });
+  sol.appendChild(k); sol.appendChild(sm);
+  if (a.nachher) sol.appendChild(el('div','box info', a.nachher));
+  box.appendChild(sol);
+  b.onclick=()=>{ sol.classList.add('show'); b.style.display='none'; fertig(a.id); };
+};
+
+// ---------- Seite aufbauen ----------
+const NAMEN = {mc:'Frage', zuordnen:'Aufgabe', tabelle:'Aufgabe', fehler:'Aufgabe', puzzle:'Aufgabe', papier:'Klausuraufgabe', lesen:''};
+D.teile.forEach((t,i)=>{
+  const s=document.getElementById('teil'+i);
+  let nr=0, nrM=0;
+  t.aufgaben.forEach(a=>{
+    if (a.typ==='lesen'){ const c=document.getElementById('lesen'+i); TYP.lesen(a,c); return; }
+    const card = s.querySelector('.aufgabenliste');
+    const box=el('div','task'); box.id=a.id;
+    const n = a.typ==='mc' ? 'Frage '+(++nrM) : (NAMEN[a.typ]+' '+(++nr));
+    box.appendChild(kopf(a, n)); TYP[a.typ](a, box); card.appendChild(box);
+  });
+  document.getElementById('nav'+i).onclick=()=>s.scrollIntoView({behavior:'smooth'});
+});
+aktualisieren();
+</script>
+</body>
+</html>

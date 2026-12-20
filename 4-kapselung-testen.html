@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapselung und Testen · Klausurtraining IF EF</title>
+<style>
+:root{
+ --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5b6274; --line:#e2e0d8; --line2:#cfccc2;
+ --accent:#2459a6; --accent-soft:#e4ecf8;
+ --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3261e; --bad-soft:#fde8e6; --warn:#8a5300; --warn-soft:#fff3dc;
+ --code-bg:#f3f4f7; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.06),0 2px 8px rgba(28,34,48,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 80px}
+header.top{background:var(--accent);color:#fff;padding:14px 0 18px}
+header.top .wrap{padding-bottom:0}
+header.top a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header.top h1{margin:6px 0 2px;font-size:26px;line-height:1.25}
+header.top .sub{opacity:.9;font-size:15px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
+nav.steps .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav.steps button{flex:1 0 auto;min-height:48px;border:2px solid var(--line2);background:#fff;border-radius:12px;
+ font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+nav.steps button .st{display:block;font-size:13px;color:var(--muted)}
+nav.steps button.fertig{border-color:var(--ok);background:var(--ok-soft)}
+nav.steps button.fertig .st{color:var(--ok);font-weight:600}
+section.part{scroll-margin-top:80px;margin-top:26px}
+section.part>h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.part>h2 .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+ background:var(--accent);color:#fff;font-size:18px;flex:0 0 auto}
+section.part>.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:19px}
+.goals{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.goals ul{margin:6px 0 0;padding-left:22px}
+.hint{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:16px;margin-top:12px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;
+ font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;font-size:15.5px;line-height:1.5;margin:10px 0}
+pre.code .ln{display:block;white-space:pre}
+pre.code .ln.mark{background:#fff3c4}
+pre.code .no{display:inline-block;width:2.2em;color:#9aa0ac;user-select:none}
+pre.code .k{color:#7a2e9d;font-weight:600} pre.code .c{color:#5d7a5d} pre.code .s{color:#a34a12} pre.code .n{color:#1f5fae}
+code{font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;background:var(--code-bg);border-radius:5px;padding:1px 5px;font-size:.93em}
+.uml{display:inline-block;border:2px solid var(--ink);background:#fff;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15px;min-width:230px;margin:8px 0;vertical-align:top}
+.uml .uh{text-align:center;font-weight:700;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.uml .ub{padding:6px 10px;border-bottom:2px solid var(--ink)} .uml .ub:last-child{border-bottom:0}
+.uml.obj{border-radius:12px} .uml.obj .uh{font-weight:600}
+.side{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.side>div{flex:1 1 280px;min-width:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0}
+.box .bt{font-weight:700;margin-bottom:4px}
+.box.merke{background:var(--accent-soft);border-left:5px solid var(--accent)}
+.box.info{background:#f0f0ec;border-left:5px solid var(--line2)}
+.box.achtung{background:var(--warn-soft);border-left:5px solid var(--warn)}
+.box p:first-of-type{margin-top:0} .box p:last-child{margin-bottom:0}
+.video{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fafaf7}
+.video .vi{font-size:26px;line-height:1}
+.video a{font-weight:600}
+.video .vh{font-size:15px;color:var(--muted)}
+.task{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.task:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tnum{font-weight:700;color:var(--accent)}
+.badge{font-size:13px;border-radius:20px;padding:2px 10px;background:#eceae3;color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.opt{min-height:48px;text-align:left;font:inherit;padding:8px 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt code{background:transparent;padding:0}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.fb{border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#174d2f}
+.fb.bad{background:var(--bad-soft);color:#7d1a14}
+.fb.neutral{background:#f0f0ec}
+.btn{min-height:48px;font:inherit;font-weight:600;padding:8px 18px;border-radius:12px;border:2px solid var(--accent);
+ background:var(--accent);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.cls-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.cls-row .it{flex:1 1 260px;min-width:0}
+.cls-row .it pre.code{margin:0}
+.cls-row .ch{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;font:inherit;font-size:15px;padding:6px 12px;border:2px solid var(--line2);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cls-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.cls-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.cls-row .rf{flex-basis:100%;font-size:15px;color:#7d1a14;display:none}
+.cls-row.wrong .rf{display:block}
+table.trace input,table.trace select{font:inherit;font-family:ui-monospace,Consolas,Menlo,monospace;width:100%;min-width:80px;min-height:42px;
+ border:2px solid var(--line2);border-radius:8px;padding:4px 8px;background:#fffef5}
+table.trace td.given{font-family:ui-monospace,Consolas,Menlo,monospace;background:#f7f7f4}
+table.trace td.right input,table.trace td.right select{border-color:var(--ok);background:var(--ok-soft)}
+table.trace td.wrong input,table.trace td.wrong select{border-color:var(--bad);background:var(--bad-soft)}
+.buglines{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;background:var(--code-bg)}
+.bugl{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e7ec;background:transparent;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15.5px;white-space:pre;padding:7px 10px;min-height:40px;cursor:pointer;color:var(--ink)}
+.bugl:last-child{border-bottom:0}
+.bugl .no{display:inline-block;width:2.2em;color:#9aa0ac}
+.bugl.right{background:var(--ok-soft);outline:2px solid var(--ok)}
+.bugl.wrong{background:var(--bad-soft)}
+.pars{display:flex;flex-wrap:wrap;gap:14px}
+.pars>div{flex:1 1 300px;min-width:0}
+.pars h4{margin:6px 0;font-size:15px;color:var(--muted)}
+.plist{min-height:60px;border:2px dashed var(--line2);border-radius:12px;padding:6px;background:#fff}
+.pl{display:block;width:100%;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;white-space:pre;
+ border:1px solid var(--line2);border-radius:8px;background:var(--code-bg);padding:7px 10px;margin:4px 0;min-height:40px;cursor:pointer;color:var(--ink);overflow-x:auto}
+.plist.ans .pl{background:#fffef5}
+.paper .aufg{border-left:5px solid var(--accent);padding-left:14px}
+.paper .pts{font-weight:700;white-space:nowrap}
+.sol{display:none;margin-top:12px;border-top:2px dashed var(--line2);padding-top:10px}
+.sol.show{display:block}
+.krit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.krit input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+.krit .kp{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:8px}
+.sum{font-weight:700;margin-top:8px;font-size:18px}
+.donebar{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--ok-soft);color:#174d2f;display:none}
+.donebar.show{display:block}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+@media (max-width:560px){ header.top h1{font-size:22px} nav.steps button{font-size:14px} .card{padding:14px 12px} }
+
+:root{--accent:#b5541c;--accent-soft:#fbeadf}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="index.html">← Übersicht Klausurtraining</a>
+<h1>Kapselung und Testen</h1>
+<div class="sub">Station 4 von 6 · Informatik EF · Klausurtraining Programmieren</div>
+</div></header>
+<nav class="steps"><div class="wrap"><button id="nav0">① Verstehen<span class="st"></span></button><button id="nav1">② Prüfen<span class="st"></span></button><button id="nav2">③ Üben<span class="st"></span></button><button id="nav3">④ Klausurtraining<span class="st"></span></button></div></nav>
+<main class="wrap">
+<div class="goals"><b>Danach kannst du …</b><ul><li>private und public erklären und im Klassendiagramm darstellen,</li><li>begründen, warum Attribute private sind (Kapselung),</li><li>Methoden implementieren, die nur sinnvolle Werte zulassen, und dazu Testfälle mit Grenzwerten angeben.</li></ul>
+<div class="hint">So arbeitest du: Lies ① und schau dir bei Bedarf ein Video an. Prüfe dich mit ②, übe mit ③ und schreib zum Schluss ④ auf Papier wie in der Klausur. Fühlst du dich sicher? Dann spring direkt zu ④.</div></div>
+<section class="part" id="teil0"><h2><span class="num">1</span>Verstehen</h2><p class="lead">Den Praktikanten und laden(…) kennst du aus der Stunde „Jemand hat herumgeschraubt“.</p><div class="card"><h3>private und public</h3><div class="tw"><table class=""><tr><th></th><th>im Quelltext</th><th>im Klassendiagramm</th><th>Wer darf zugreifen?</th></tr><tr><td>privat</td><td><code>private</code></td><td><code>−</code></td><td>nur die eigene Klasse</td></tr><tr><td>öffentlich</td><td><code>public</code></td><td><code>+</code></td><td>auch andere Klassen (z. B. die Welt) und das Rechtsklick-Menü in Greenfoot</td></tr></table></div><p>Attribute sind bei uns immer <code>private</code>, Konstruktor und die meisten Methoden <code>public</code>.</p><h3>Warum private? Erinnere dich an den Praktikanten</h3><div class="side"><div><pre class="code"><span class="ln"><span class="c">// im Konstruktor der Mensa</span></span><span class="ln">Saugroboter s = <span class="k">new</span> Saugroboter(<span class="n">3000</span>);</span><span class="ln">addObject(s, <span class="n">520</span>, <span class="n">450</span>);</span><span class="ln">s.akkustand = <span class="n">5000</span>;</span></pre></div><div><p>Der Praktikant wollte den Akku von außen „aufladen“. Weil <code>akkustand</code> private ist, meldet Greenfoot beim Übersetzen:</p><p><code>akkustand has private access in Saugroboter</code></p><p>Wäre das Attribut public, hätte der Roboter einen Akkustand von 5000 bei einer Kapazität von 3000 – ein unsinniger Zustand.</p></div></div><div class="box merke"><div class="bt">💡 Kapselung</div><p>Ein Objekt schützt seine Attribute. Von außen ändert man sie nur über <b>public Methoden</b>. Diese Methoden können prüfen, ob ein Wert sinnvoll ist. Die Regeln stehen dann an <b>einer</b> Stelle in der Klasse, und Fehler fallen schon beim Übersetzen auf.</p></div><h3>Methoden, die nur sinnvolle Werte zulassen</h3><div class="side"><div><pre class="code"><span class="ln"><span class="c">// lädt den Akku um pMenge auf,</span></span><span class="ln"><span class="c">// aber nie über die Kapazität</span></span><span class="ln"><span class="k">public</span> <span class="k">void</span> laden(<span class="k">int</span> pMenge)</span><span class="ln">{</span><span class="ln">    <span class="k">if</span> (akkustand + pMenge &gt; kapazitaet)</span><span class="ln">    {</span><span class="ln">        akkustand = kapazitaet;</span><span class="ln">    }</span><span class="ln">    <span class="k">else</span></span><span class="ln">    {</span><span class="ln">        akkustand = akkustand + pMenge;</span><span class="ln">    }</span><span class="ln">}</span></pre></div><div><p>So haben wir es beim Saugroboter gemacht: Würde der Akku überlaufen, wird er nur bis zur Kapazität geladen.</p></div></div><p>Oft gibt es eine <b>untere und eine obere Grenze</b>. Beispiel: Ein Ventilator hat die Stufen 1 bis 3. Kleinere Werte sollen zu 1 werden, größere zu 3. Ein einfacher Weg: Erst den Wert übernehmen, dann nacheinander beide Grenzen prüfen und den Wert falls nötig korrigieren.</p><pre class="code"><span class="ln"><span class="k">public</span> <span class="k">void</span> setStufe(<span class="k">int</span> pStufe)</span><span class="ln">{</span><span class="ln">    stufe = pStufe;</span><span class="ln">    <span class="k">if</span> (pStufe &lt; <span class="n">1</span>)</span><span class="ln">    {</span><span class="ln">        stufe = <span class="n">1</span>;</span><span class="ln">    }</span><span class="ln">    <span class="k">if</span> (pStufe &gt; <span class="n">3</span>)</span><span class="ln">    {</span><span class="ln">        stufe = <span class="n">3</span>;</span><span class="ln">    }</span><span class="ln">}</span></pre><h3>Was private sonst noch bewirkt</h3><ul><li>Eine <b>private Methode</b> erscheint nicht im Rechtsklick-Menü und kann von anderen Klassen nicht aufgerufen werden. In der eigenen Klasse (z. B. in act()) kann man sie aufrufen.</li><li>Ein <b>private Konstruktor</b> verhindert, dass andere Klassen (z. B. die Welt) Objekte erzeugen.</li></ul><h3>Testen mit Grenzwerten</h3><p>Ein <b>Testfall</b> besteht aus: Ausgangszustand, Aufruf und erwartetem Ergebnis. Das erwartete Ergebnis überlegst du dir <b>bevor</b> du testest. Tests für <code>laden</code> (Kapazität 100):</p><div class="tw"><table class=""><tr><th>Ausgangszustand</th><th>Aufruf</th><th>erwarteter Akkustand</th><th>Art des Testfalls</th></tr><tr><td>akkustand = 0</td><td><code>laden(30)</code></td><td>30</td><td>Normalfall</td></tr><tr><td>akkustand = 30</td><td><code>laden(50)</code></td><td>80</td><td>Normalfall</td></tr><tr><td>akkustand = 80</td><td><code>laden(20)</code></td><td>100</td><td>genau auf der Grenze</td></tr><tr><td>akkustand = 100</td><td><code>laden(1)</code></td><td>100</td><td>knapp über der Grenze</td></tr><tr><td>akkustand = 0</td><td><code>laden(1000)</code></td><td>100</td><td>weit über der Grenze</td></tr></table></div><div class="box merke"><div class="bt">💡 Gute Testfälle</div><p>Teste einen Normalfall, einen Wert <b>genau auf</b> der Grenze und Werte <b>knapp darüber bzw. darunter</b>. Fehler wie <code>&lt;</code> statt <code>&lt;=</code> zeigen sich nur genau an der Grenze.</p></div><h3>Videos zum Thema (freiwillig)</h3><div class="video"><div class="vi">🎬</div><div><a href="https://studyflix.de/informatik/java-methoden-1901" target="_blank" rel="noopener">Studyflix: Java Methoden (Teil zu Getter und Setter)</a><div class="vh">Ein eigenes Video zu private und Kapselung, das zu unserem Unterricht passt, haben wir nicht gefunden. Im Studyflix-Video passt der Teil zu Gettern und Settern am ehesten. Dort steht oft <code>this.</code> und <code>static</code> – das brauchen wir in Greenfoot nicht.</div></div></div><div id="lesen0"></div></div></section>
+<section class="part" id="teil1"><h2><span class="num">2</span>Prüfen</h2><p class="lead">Kurze Fragen mit sofortiger Rückmeldung.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil2"><h2><span class="num">3</span>Üben</h2><p class="lead">Interaktive Aufgaben. Nach zwei falschen Versuchen kannst du dir die Lösung anzeigen lassen.</p><div class="card aufgabenliste"></div></section>
+<section class="part" id="teil3"><h2><span class="num">4</span>Klausurtraining auf Papier</h2><p class="lead">Aufgaben im Klausurformat. Du schreibst auf Papier und bewertest dich danach selbst.</p><div class="card aufgabenliste"></div></section>
+<div class="donebar" id="gesamt">🎉 Du hast alle Teile dieser Station erledigt. Zurück zur <a href="index.html">Übersicht</a>.</div>
+<footer>Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt.</footer>
+</main>
+<script type="application/json" id="daten">{"id": "s4", "teile": [{"aufgaben": [{"id": "s4-lesen", "typ": "lesen"}]}, {"aufgaben": [{"id": "s4-q1", "typ": "mc", "titel": "", "frage": "Das Attribut <code>akkustand<\/code> ist private. In der Klasse Mensa steht <code>s.akkustand = 5000;<\/code>. Was passiert?", "optionen": [{"t": "Der Akkustand wird auf 5000 gesetzt.", "ok": false, "fb": "Andere Klassen dürfen auf private Attribute nicht zugreifen."}, {"t": "Der Akkustand wird auf die Kapazität begrenzt.", "ok": false, "fb": "Das würde nur eine Methode wie laden() tun."}, {"t": "Greenfoot meldet beim Übersetzen einen Fehler.", "ok": true, "fb": "„akkustand has private access in Saugroboter“."}, {"t": "Der Fehler zeigt sich erst bei Run.", "ok": false, "fb": "Zugriffsfehler meldet der Compiler schon beim Übersetzen."}]}, {"id": "s4-q2", "typ": "mc", "titel": "", "frage": "Warum macht man Attribute private?", "optionen": [{"t": "Damit das Programm schneller läuft.", "ok": false, "fb": "Mit der Geschwindigkeit hat private nichts zu tun."}, {"t": "Damit der Inspektor sie nicht anzeigt.", "ok": false, "fb": "Der Inspektor zeigt auch private Attribute."}, {"t": "Damit andere Klassen sie nicht auf unsinnige Werte setzen können.", "ok": true, "fb": "Änderungen laufen dann über Methoden, die prüfen können."}, {"t": "Weil Java es vorschreibt.", "ok": false, "fb": "Java erlaubt auch public Attribute – es ist eine Entscheidung beim Entwurf."}]}, {"id": "s4-q3", "typ": "mc", "titel": "", "frage": "Die Methode <code>amRandWenden()<\/code> ist private. Was stimmt?", "optionen": [{"t": "Sie kann gar nicht ausgeführt werden.", "ok": false, "fb": "Die eigene Klasse kann sie aufrufen, z. B. in act()."}, {"t": "Sie fehlt im Rechtsklick-Menü, kann aber in der eigenen Klasse aufgerufen werden.", "ok": true, "fb": "So kann man Hilfsmethoden verstecken."}, {"t": "Sie erscheint im Menü, aber andere Klassen können sie nicht aufrufen.", "ok": false, "fb": "private Methoden erscheinen nicht im Menü."}]}, {"id": "s4-q4", "typ": "mc", "titel": "", "frage": "Anforderung: <i>Werte über 10 werden ignoriert, alle anderen übernommen.<\/i> Implementiert wurde:<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">void<\/span> setLautstaerke(<span class=\"k\">int<\/span> pWert)<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">if<\/span> (pWert &lt; <span class=\"n\">10<\/span>)<\/span><span class=\"ln\">    {<\/span><span class=\"ln\">        lautstaerke = pWert;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">}<\/span><\/pre>Welcher Testfall deckt den Fehler auf?", "optionen": [{"t": "<code>setLautstaerke(5)<\/code>", "ok": false, "fb": "5 wird übernommen – wie verlangt. Der Test besteht."}, {"t": "<code>setLautstaerke(20)<\/code>", "ok": false, "fb": "20 wird ignoriert – wie verlangt. Der Test besteht."}, {"t": "<code>setLautstaerke(10)<\/code>", "ok": true, "fb": "10 ist nicht über 10 und müsste übernommen werden. Wegen < statt <= wird er ignoriert."}, {"t": "<code>setLautstaerke(0)<\/code>", "ok": false, "fb": "0 wird übernommen – wie verlangt."}]}]}, {"aufgaben": [{"id": "s4-t1", "typ": "zuordnen", "titel": "", "frage": "In der Klasse Saugroboter sind alle Attribute private. <code>fahren()<\/code>, <code>laden(int pMenge)<\/code> und <code>getAkkustand()<\/code> sind public, <code>amRandWenden()<\/code> ist private. Die folgenden Zeilen stehen im Konstruktor der <b>Mensa<\/b> (s ist ein Saugroboter). Klappt das, oder gibt es eine Fehlermeldung?", "optionen": ["klappt", "Fehlermeldung"], "items": [{"t": "<code>s.fahren();<\/code>", "a": "klappt", "fb": "fahren() ist public."}, {"t": "<code>s.akkustand = 0;<\/code>", "a": "Fehlermeldung", "fb": "akkustand ist private."}, {"t": "<code>s.laden(100);<\/code>", "a": "klappt", "fb": "laden(…) ist public."}, {"t": "<code>s.tempo = s.tempo + 1;<\/code>", "a": "Fehlermeldung", "fb": "tempo ist private – Lesen und Schreiben von außen ist verboten."}, {"t": "<code>s.amRandWenden();<\/code>", "a": "Fehlermeldung", "fb": "amRandWenden() ist private."}, {"t": "<code>int a = s.getAkkustand();<\/code>", "a": "klappt", "fb": "getAkkustand() ist public – so liest man den Wert von außen."}], "erklaerung": "Von außen gehen nur public Methoden. Private Attribute und Methoden führen zu einer Fehlermeldung beim Übersetzen."}, {"id": "s4-t2", "typ": "tabelle", "titel": "", "frage": "Die Methode <code>laden(int pMenge)<\/code> aus ① ist richtig implementiert, die Kapazität ist 100. Gib das erwartete Ergebnis an.", "spalten": ["akkustand vorher", "Aufruf", "akkustand nachher"], "zeilen": [["0", "laden(40)", {"a": "40", "alt": []}], ["40", "laden(60)", {"a": "100", "alt": []}], ["90", "laden(30)", {"a": "100", "alt": []}], ["100", "laden(0)", {"a": "100", "alt": []}], ["50", "laden(49)", {"a": "99", "alt": []}]], "erklaerung": "Nur wenn akkustand + pMenge größer als 100 ist, wird auf 100 begrenzt.", "tipp": ""}, {"id": "s4-t3", "typ": "fehler", "titel": "", "frage": "Ein Ventilator soll nur die Stufen 1 bis 3 haben: kleinere Werte werden zu 1, größere zu 3. Die Tests ergeben:<ul><li><code>setStufe(2)<\/code> → 2 ✓<\/li><li><code>setStufe(0)<\/code> → 1 ✓<\/li><li><code>setStufe(9)<\/code> → 3 ✓<\/li><li><code>setStufe(4)<\/code> → 4 ✗ (erwartet: 3)<\/li><\/ul><b>Tippe auf die Zeile mit dem Fehler.<\/b>", "zeilen": ["<span class=\"k\">public<\/span> <span class=\"k\">void<\/span> setStufe(<span class=\"k\">int<\/span> pStufe)", "{", "    stufe = pStufe;", "    <span class=\"k\">if<\/span> (pStufe &lt; <span class=\"n\">1<\/span>)", "    {", "        stufe = <span class=\"n\">1<\/span>;", "    }", "    <span class=\"k\">if<\/span> (pStufe &gt; <span class=\"n\">4<\/span>)", "    {", "        stufe = <span class=\"n\">3<\/span>;", "    }", "}"], "richtig": 7, "erklaerung": "Die obere Grenze ist 3, also muss es <code>pStufe &gt; 3<\/code> heißen. Mit <code>&gt; 4<\/code> rutscht die 4 durch. Gefunden hat den Fehler nur der Test knapp über der Grenze.", "hinweise": {"3": "Erst den Wert zu übernehmen und danach zu korrigieren ist richtig.", "4": "Die untere Grenze funktioniert – der Test mit 0 liefert 1."}}, {"id": "s4-t4", "typ": "zuordnen", "titel": "", "frage": "Für <code>setTempo(int pTempo)<\/code> sind die Werte 1 bis 5 erlaubt. Welche Art von Testfall ist das?", "optionen": ["Normalfall", "genau auf der Grenze", "außerhalb des erlaubten Bereichs"], "items": [{"t": "<code>setTempo(3)<\/code>", "a": "Normalfall", "fb": ""}, {"t": "<code>setTempo(5)<\/code>", "a": "genau auf der Grenze", "fb": "5 ist der größte erlaubte Wert."}, {"t": "<code>setTempo(6)<\/code>", "a": "außerhalb des erlaubten Bereichs", "fb": "6 ist größer als 5."}, {"t": "<code>setTempo(1)<\/code>", "a": "genau auf der Grenze", "fb": "1 ist der kleinste erlaubte Wert."}, {"t": "<code>setTempo(0)<\/code>", "a": "außerhalb des erlaubten Bereichs", "fb": "0 ist kleiner als 1."}, {"t": "<code>setTempo(-20)<\/code>", "a": "außerhalb des erlaubten Bereichs", "fb": "Auch negative Werte sind nicht erlaubt."}], "erklaerung": "Gute Testreihen enthalten alle drei Arten – vor allem die Grenzen 1 und 5 und die Werte direkt daneben (0 und 6)."}]}, {"aufgaben": [{"id": "s4-p1", "typ": "papier", "titel": "Der Wasserspender", "aufgabe": "<p>Ein Wasserspender in der Schule hat einen Tank. Kapazität und Füllstand werden in Litern gespeichert. Ein neuer Wasserspender ist voll.<\/p><div class=\"uml\"><div class=\"uh\">Wasserspender<\/div><div class=\"ub\"><div>− kapazitaet : int<\/div><div>− fuellstand : int<\/div><\/div><div class=\"ub\"><div>+ Wasserspender(pKapazitaet : int)<\/div><div>+ auffuellen(pLiter : int)<\/div><div>+ zapfen(pLiter : int)<\/div><div>+ getFuellstand() : int<\/div><\/div><\/div><p>a) Implementieren Sie die Methode <code>auffuellen(int pLiter)<\/code>: Der Füllstand steigt um pLiter, aber nie über die Kapazität. <span class='pts'>(3 Punkte)<\/span><\/p><p>b) Implementieren Sie die Methode <code>zapfen(int pLiter)<\/code>: Der Füllstand sinkt um pLiter. Ist weniger Wasser im Tank als gewünscht, wird der Tank nur geleert (Füllstand 0). <span class='pts'>(3 Punkte)<\/span><\/p><p>c) Geben Sie vier Testfälle für <code>zapfen<\/code> an (Kapazität 20). Notieren Sie jeweils den Füllstand vorher, den Aufruf und den erwarteten Füllstand. Mindestens ein Testfall soll genau auf der Grenze liegen. <span class='pts'>(3 Punkte)<\/span><\/p>", "loesung": "<pre class=\"code\"><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">void<\/span> auffuellen(<span class=\"k\">int<\/span> pLiter)<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">if<\/span> (fuellstand + pLiter &gt; kapazitaet)<\/span><span class=\"ln\">    {<\/span><span class=\"ln\">        fuellstand = kapazitaet;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    <span class=\"k\">else<\/span><\/span><span class=\"ln\">    {<\/span><span class=\"ln\">        fuellstand = fuellstand + pLiter;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">}<\/span><span class=\"ln\"> <\/span><span class=\"ln\"><span class=\"k\">public<\/span> <span class=\"k\">void<\/span> zapfen(<span class=\"k\">int<\/span> pLiter)<\/span><span class=\"ln\">{<\/span><span class=\"ln\">    <span class=\"k\">if<\/span> (pLiter &gt; fuellstand)<\/span><span class=\"ln\">    {<\/span><span class=\"ln\">        fuellstand = <span class=\"n\">0<\/span>;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">    <span class=\"k\">else<\/span><\/span><span class=\"ln\">    {<\/span><span class=\"ln\">        fuellstand = fuellstand - pLiter;<\/span><span class=\"ln\">    }<\/span><span class=\"ln\">}<\/span><\/pre><div class=\"tw\"><table class=\"\"><tr><th>Füllstand vorher<\/th><th>Aufruf<\/th><th>erwarteter Füllstand<\/th><th>Art<\/th><\/tr><tr><td>20<\/td><td><code>zapfen(5)<\/code><\/td><td>15<\/td><td>Normalfall<\/td><\/tr><tr><td>5<\/td><td><code>zapfen(5)<\/code><\/td><td>0<\/td><td>genau auf der Grenze<\/td><\/tr><tr><td>5<\/td><td><code>zapfen(6)<\/code><\/td><td>0<\/td><td>knapp über der Grenze<\/td><\/tr><tr><td>5<\/td><td><code>zapfen(4)<\/code><\/td><td>1<\/td><td>knapp unter der Grenze<\/td><\/tr><\/table><\/div>", "kriterien": [["a) prüft, ob fuellstand + pLiter größer als kapazitaet ist", 1], ["a) setzt in diesem Fall fuellstand = kapazitaet", 1], ["a) erhöht sonst fuellstand um pLiter (else)", 1], ["b) prüft, ob mehr gezapft werden soll, als im Tank ist", 1], ["b) setzt in diesem Fall fuellstand auf 0", 1], ["b) verringert sonst fuellstand um pLiter", 1], ["c) vier vollständige Testfälle mit richtigem erwarteten Ergebnis", 2], ["c) mindestens ein Testfall genau auf der Grenze", 1]], "nachher": "Auch andere Lösungen sind richtig, z. B. bei b) erst abziehen und dann <code>if (fuellstand &lt; 0) { fuellstand = 0; }<\/code>."}, {"id": "s4-p2", "typ": "papier", "titel": "Ist private überflüssig?", "aufgabe": "<p>Ein Mitschüler meint: „private ist überflüssig. Wenn alle Attribute public sind, muss man keine Methoden wie auffuellen schreiben und spart Quelltext.“<\/p><p><b>Beurteilen Sie diese Aussage am Beispiel des Wasserspenders.<\/b> <span class='pts'>(5 Punkte)<\/span><\/p>", "loesung": "<p>Für die Aussage spricht: Mit public Attributen braucht man weniger Methoden, und man kann von außen direkt jeden Wert setzen. Dagegen spricht: Dann könnte jede andere Klasse <code>fuellstand = 500<\/code> bei einer Kapazität von 20 setzen oder einen negativen Füllstand – das Objekt wäre in einem unsinnigen Zustand. Mit private gehen alle Änderungen über Methoden wie <code>auffuellen<\/code> und <code>zapfen<\/code>, die die Regeln an einer einzigen Stelle prüfen. Versucht jemand trotzdem, direkt zuzugreifen, meldet Greenfoot schon beim Übersetzen einen Fehler. Fazit: Die Aussage ist nicht überzeugend. Der etwas längere Quelltext lohnt sich, weil das Objekt sich selbst vor falschen Werten schützt.<\/p>", "kriterien": [["nennt einen Vorteil der Aussage (weniger Quelltext, direkter Zugriff)", 1], ["erläutert, dass public Attribute unsinnige Werte zulassen (mit Beispiel)", 1], ["erläutert, dass Methoden die Regeln an einer Stelle prüfen", 1], ["erläutert, dass Zugriffsfehler schon beim Übersetzen auffallen", 1], ["kommt zu einem begründeten Urteil", 1]], "nachher": ""}]}]}</script>
+<script>
+// ---------- Daten und Fortschritt ----------
+const D = JSON.parse(document.getElementById('daten').textContent);
+const KEY = 'ef-klausurtraining-' + D.id;
+let erledigt = {};
+try { erledigt = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { erledigt = {}; }
+function speichern(){ try { localStorage.setItem(KEY, JSON.stringify(erledigt)); } catch (e) {} }
+function el(tag, cls, inner){ const e=document.createElement(tag); if(cls) e.className=cls; if(inner!==undefined) e.innerHTML=inner; return e; }
+function norm(s){
+  s = String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+  if (s==='wahr') s='true'; if (s==='falsch') s='false';
+  return s;
+}
+function gleich(eingabe, loesungen){
+  const a = norm(eingabe); if (a==='') return false;
+  return loesungen.some(l => { const b = norm(l);
+    if (a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b);
+    return !isNaN(x) && !isNaN(y) && /^-?[\d.]+$/.test(a) && /^-?[\d.]+$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function fertig(id){
+  if (!erledigt[id]) { erledigt[id]=true; speichern(); }
+  const b=document.querySelector('[data-badge="'+id+'"]'); if(b){ b.textContent='✓ erledigt'; b.classList.add('ok'); }
+  aktualisieren();
+}
+function aktualisieren(){
+  let alle=0, fer=0;
+  D.teile.forEach((t,i)=>{
+    const ids=t.aufgaben.map(a=>a.id); const n=ids.filter(x=>erledigt[x]).length;
+    alle+=ids.length; fer+=n;
+    const b=document.getElementById('nav'+i);
+    b.querySelector('.st').textContent = n===ids.length ? '✓ fertig' : n+' von '+ids.length+' erledigt';
+    b.classList.toggle('fertig', n===ids.length);
+  });
+  document.getElementById('gesamt').classList.toggle('show', fer===alle);
+}
+function kopf(a, nummer){
+  const h=el('div','thead');
+  h.appendChild(el('div','tnum', nummer + (a.titel? ' · '+a.titel : '')));
+  const b=el('span','badge'+(erledigt[a.id]?' ok':''), erledigt[a.id]?'✓ erledigt':'offen'); b.dataset.badge=a.id; h.appendChild(b);
+  return h;
+}
+function feedback(){ return el('div','fb'); }
+function zeige(fb, art, text){ fb.className='fb show '+art; fb.innerHTML=text; }
+
+// ---------- Aufgabentypen ----------
+const TYP = {};
+
+TYP.lesen = function(a, box){
+  const b=el('button','btn sec', erledigt[a.id]?'✓ Gelesen':'Ich habe die Erklärung gelesen ✓');
+  b.onclick=()=>{ b.textContent='✓ Gelesen'; fertig(a.id); };
+  box.appendChild(b);
+};
+
+TYP.mc = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const opts=el('div','opts'); const fb=feedback();
+  a.optionen.forEach(o=>{
+    const b=el('button','opt', o.t);
+    b.onclick=()=>{
+      if (o.ok){ b.classList.add('right'); b.innerHTML='✓ '+o.t;
+        opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Richtig.</b> '+(o.fb||'')); fertig(a.id);
+      } else { b.classList.add('wrong'); b.innerHTML='✗ '+o.t; b.disabled=true;
+        zeige(fb,'bad','<b>Nicht ganz.</b> '+(o.fb||'')+' Versuch es noch einmal.'); }
+    };
+    opts.appendChild(b);
+  });
+  box.appendChild(opts); box.appendChild(fb);
+};
+
+function pruefKnoepfe(box, pruefen, loesungZeigen){
+  const zeile=el('div');
+  const b1=el('button','btn','Prüfen'); const b2=el('button','btn sec','Lösung zeigen');
+  b2.style.display='none'; let versuche=0;
+  b1.onclick=()=>{ const ok=pruefen(); if(!ok){ versuche++; if(versuche>=2) b2.style.display='inline-block'; } };
+  b2.onclick=()=>{ loesungZeigen(); b2.style.display='none'; };
+  zeile.appendChild(b1); zeile.appendChild(b2); box.appendChild(zeile);
+}
+
+TYP.zuordnen = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const wahl=[]; const zeilen=[];
+  a.items.forEach((it,i)=>{
+    const r=el('div','cls-row'); r.appendChild(el('div','it', it.t));
+    const ch=el('div','ch');
+    (it.optionen||a.optionen).forEach(o=>{
+      const c=el('button','chip', o);
+      c.onclick=()=>{ wahl[i]=o; ch.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); r.classList.remove('right','wrong'); };
+      ch.appendChild(c);
+    });
+    r.appendChild(ch); r.appendChild(el('div','rf', it.fb||'Das passt noch nicht.'));
+    box.appendChild(r); zeilen.push(r);
+  });
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    if (a.items.some((_,i)=>!wahl[i])){ zeige(fb,'neutral','Wähle zuerst in jeder Zeile eine Antwort.'); return true; }
+    let alle=true;
+    a.items.forEach((it,i)=>{ const ok=wahl[i]===it.a; alle=alle&&ok; zeilen[i].classList.toggle('right',ok); zeilen[i].classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Zeilen stimmen noch nicht. Lies den Hinweis darunter.');
+    return alle;
+  }, ()=>{
+    a.items.forEach((it,i)=>{ wahl[i]=it.a; const ch=zeilen[i].querySelectorAll('.chip');
+      ch.forEach(c=>c.classList.toggle('sel', c.textContent===it.a)); zeilen[i].classList.remove('wrong'); zeilen[i].classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.tabelle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const tw=el('div','tw'); const t=el('table','trace');
+  const kopfz=el('tr'); a.spalten.forEach(s=>kopfz.appendChild(el('th','',s))); t.appendChild(kopfz);
+  const felder=[];
+  a.zeilen.forEach(z=>{
+    const tr=el('tr');
+    z.forEach(c=>{
+      if (typeof c==='string'){ tr.appendChild(el('td','given',c)); return; }
+      const td=el('td'); let f;
+      if (c.opts){ f=el('select'); f.appendChild(el('option','','– wählen –')); f.firstChild.value='';
+        c.opts.forEach(o=>{ const op=el('option','',o); op.value=o; f.appendChild(op); }); }
+      else { f=el('input'); f.type='text'; f.autocomplete='off'; f.setAttribute('autocapitalize','off'); f.spellcheck=false; }
+      f.oninput=()=>td.classList.remove('right','wrong');
+      td.appendChild(f); tr.appendChild(td); felder.push({td, f, c});
+    });
+    t.appendChild(tr);
+  });
+  tw.appendChild(t); box.appendChild(tw);
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    let alle=true;
+    felder.forEach(x=>{ const ok=gleich(x.f.value, [x.c.a].concat(x.c.alt||[])); alle=alle&&ok;
+      x.td.classList.toggle('right',ok); x.td.classList.toggle('wrong',!ok); });
+    if (alle){ zeige(fb,'ok','<b>Alles richtig.</b> '+(a.erklaerung||'')); fertig(a.id); }
+    else zeige(fb,'bad','Die rot markierten Felder stimmen noch nicht. '+(a.tipp? '<br><b>Tipp:</b> '+a.tipp : ''));
+    return alle;
+  }, ()=>{
+    felder.forEach(x=>{ x.f.value=x.c.a; x.td.classList.remove('wrong'); x.td.classList.add('right'); });
+    zeige(fb,'neutral','<b>Lösung eingetragen.</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.fehler = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  const bl=el('div','buglines'); const fb=feedback();
+  a.zeilen.forEach((z,i)=>{
+    const b=el('button','bugl'); b.innerHTML='<span class="no">'+(i+1)+'</span>'+z;
+    b.onclick=()=>{
+      if (i===a.richtig){ b.classList.add('right'); bl.querySelectorAll('button').forEach(x=>x.disabled=true);
+        zeige(fb,'ok','<b>Gefunden!</b> '+a.erklaerung); fertig(a.id); }
+      else { b.classList.add('wrong'); zeige(fb,'bad',((a.hinweise||{})[i+1]||'Diese Zeile ist in Ordnung.')+' Such weiter.'); }
+    };
+    bl.appendChild(b);
+  });
+  box.appendChild(bl); box.appendChild(fb);
+};
+
+TYP.puzzle = function(a, box){
+  box.appendChild(el('div','q', a.frage));
+  // feste, gemischte Reihenfolge (gleiche Ansicht für alle)
+  const alle=a.loesung.concat(a.ablenker||[]).map((t,i)=>({t, i}));
+  const pool=a.reihenfolge.map(k=>alle[k]); const antwort=[];
+  const wrap=el('div','pars');
+  const l=el('div'); l.appendChild(el('h4','','Zeilen (antippen zum Einfügen)')); const lp=el('div','plist'); l.appendChild(lp);
+  const r=el('div'); r.appendChild(el('h4','','Dein Quelltext (antippen zum Entfernen)')); const rp=el('div','plist ans'); r.appendChild(rp);
+  wrap.appendChild(l); wrap.appendChild(r); box.appendChild(wrap);
+  function zeichnen(){
+    lp.innerHTML=''; rp.innerHTML='';
+    pool.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ antwort.push(pool.splice(k,1)[0]); zeichnen(); }; lp.appendChild(b); });
+    antwort.forEach((z,k)=>{ const b=el('button','pl'); b.textContent=z.t; b.onclick=()=>{ pool.push(antwort.splice(k,1)[0]); zeichnen(); }; rp.appendChild(b); });
+    if (!pool.length) lp.appendChild(el('div','', '<span style="color:var(--muted);font-size:15px">Alle Zeilen verteilt.</span>'));
+  }
+  zeichnen();
+  function kanon(liste){ const x=liste.map(z=>z.trim()); (a.tauschbar||[]).forEach(g=>{ const s=g.map(k=>x[k]).sort(); g.forEach((k,j)=>x[k]=s[j]); }); return x; }
+  const fb=feedback();
+  pruefKnoepfe(box, ()=>{
+    const ist=antwort.map(z=>z.t), soll=a.loesung;
+    const abl=antwort.some(z=>z.i>=a.loesung.length);
+    if (ist.length===soll.length && !abl){
+      const k1=kanon(ist), k2=kanon(soll);
+      if (k1.every((x,i)=>x===k2[i])){ zeige(fb,'ok','<b>Richtig zusammengesetzt.</b> '+(a.erklaerung||'')); fertig(a.id); return true; }
+    }
+    let n=0; const k1=kanon(ist.concat(Array(Math.max(0,soll.length-ist.length)).fill('')).slice(0,soll.length)), k2=kanon(soll);
+    while(n<ist.length && n<soll.length && ist[n].trim()===soll[n].trim()) n++;
+    let msg='Noch nicht richtig. ';
+    if (abl) msg+='Mindestens eine Zeile gehört nicht in die Lösung. ';
+    else if (ist.length<soll.length) msg+='Es fehlen noch Zeilen. ';
+    msg+= n>0 ? 'Die ersten '+n+' Zeilen stimmen.' : 'Schon die erste Zeile stimmt nicht.';
+    zeige(fb,'bad',msg); return false;
+  }, ()=>{
+    pool.length=0; antwort.length=0; a.loesung.forEach((t,i)=>antwort.push({t,i}));
+    alle.slice(a.loesung.length).forEach(z=>pool.push(z)); zeichnen();
+    zeige(fb,'neutral','<b>Lösung:</b> '+(a.erklaerung||'')); fertig(a.id);
+  });
+  box.appendChild(fb);
+};
+
+TYP.papier = function(a, box){
+  box.classList.add('paper');
+  const au=el('div','aufg', a.aufgabe); box.appendChild(au);
+  box.appendChild(el('div','hint','✍️ Löse die Aufgabe <b>auf Papier</b>, so wie in der Klausur – ohne nachzuschauen. Erst wenn du fertig bist, deckst du die Lösung auf und bewertest dich selbst.'));
+  const b=el('button','btn','Ich bin fertig – Lösung aufdecken'); box.appendChild(b);
+  const sol=el('div','sol'); sol.innerHTML='<h3>Musterlösung</h3>'+a.loesung+'<h3>Bewerte dich selbst</h3>';
+  const k=el('div','krit'); let summe=0; const max=a.kriterien.reduce((s,x)=>s+x[1],0);
+  const sm=el('div','sum','Du hast 0 von '+max+' Punkten.');
+  a.kriterien.forEach(x=>{
+    const lb=el('label'); const cb=el('input'); cb.type='checkbox';
+    cb.onchange=()=>{ summe+= cb.checked? x[1] : -x[1]; sm.textContent='Du hast '+summe+' von '+max+' Punkten.'; };
+    lb.appendChild(cb); lb.appendChild(el('span','',x[0])); lb.appendChild(el('span','kp', x[1]+(x[1]===1?' Punkt':' Punkte'))); k.appendChild(lb);
+  });
+  sol.appendChild(k); sol.appendChild(sm);
+  if (a.nachher) sol.appendChild(el('div','box info', a.nachher));
+  box.appendChild(sol);
+  b.onclick=()=>{ sol.classList.add('show'); b.style.display='none'; fertig(a.id); };
+};
+
+// ---------- Seite aufbauen ----------
+const NAMEN = {mc:'Frage', zuordnen:'Aufgabe', tabelle:'Aufgabe', fehler:'Aufgabe', puzzle:'Aufgabe', papier:'Klausuraufgabe', lesen:''};
+D.teile.forEach((t,i)=>{
+  const s=document.getElementById('teil'+i);
+  let nr=0, nrM=0;
+  t.aufgaben.forEach(a=>{
+    if (a.typ==='lesen'){ const c=document.getElementById('lesen'+i); TYP.lesen(a,c); return; }
+    const card = s.querySelector('.aufgabenliste');
+    const box=el('div','task'); box.id=a.id;
+    const n = a.typ==='mc' ? 'Frage '+(++nrM) : (NAMEN[a.typ]+' '+(++nr));
+    box.appendChild(kopf(a, n)); TYP[a.typ](a, box); card.appendChild(box);
+  });
+  document.getElementById('nav'+i).onclick=()=>s.scrollIntoView({behavior:'smooth'});
+});
+aktualisieren();
+</script>
+</body>
+</html>

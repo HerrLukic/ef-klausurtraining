@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klausurtraining Programmieren · IF EF</title>
+<style>
+:root{
+ --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5b6274; --line:#e2e0d8; --line2:#cfccc2;
+ --accent:#2459a6; --accent-soft:#e4ecf8;
+ --ok:#2e7d4f; --ok-soft:#e3f2e8; --bad:#b3261e; --bad-soft:#fde8e6; --warn:#8a5300; --warn-soft:#fff3dc;
+ --code-bg:#f3f4f7; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.06),0 2px 8px rgba(28,34,48,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 80px}
+header.top{background:var(--accent);color:#fff;padding:14px 0 18px}
+header.top .wrap{padding-bottom:0}
+header.top a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header.top h1{margin:6px 0 2px;font-size:26px;line-height:1.25}
+header.top .sub{opacity:.9;font-size:15px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
+nav.steps .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav.steps button{flex:1 0 auto;min-height:48px;border:2px solid var(--line2);background:#fff;border-radius:12px;
+ font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+nav.steps button .st{display:block;font-size:13px;color:var(--muted)}
+nav.steps button.fertig{border-color:var(--ok);background:var(--ok-soft)}
+nav.steps button.fertig .st{color:var(--ok);font-weight:600}
+section.part{scroll-margin-top:80px;margin-top:26px}
+section.part>h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.part>h2 .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+ background:var(--accent);color:#fff;font-size:18px;flex:0 0 auto}
+section.part>.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:19px}
+.goals{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.goals ul{margin:6px 0 0;padding-left:22px}
+.hint{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:16px;margin-top:12px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;
+ font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;font-size:15.5px;line-height:1.5;margin:10px 0}
+pre.code .ln{display:block;white-space:pre}
+pre.code .ln.mark{background:#fff3c4}
+pre.code .no{display:inline-block;width:2.2em;color:#9aa0ac;user-select:none}
+pre.code .k{color:#7a2e9d;font-weight:600} pre.code .c{color:#5d7a5d} pre.code .s{color:#a34a12} pre.code .n{color:#1f5fae}
+code{font-family:ui-monospace,Consolas,Menlo,"Courier New",monospace;background:var(--code-bg);border-radius:5px;padding:1px 5px;font-size:.93em}
+.uml{display:inline-block;border:2px solid var(--ink);background:#fff;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15px;min-width:230px;margin:8px 0;vertical-align:top}
+.uml .uh{text-align:center;font-weight:700;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.uml .ub{padding:6px 10px;border-bottom:2px solid var(--ink)} .uml .ub:last-child{border-bottom:0}
+.uml.obj{border-radius:12px} .uml.obj .uh{font-weight:600}
+.side{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.side>div{flex:1 1 280px;min-width:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0}
+.box .bt{font-weight:700;margin-bottom:4px}
+.box.merke{background:var(--accent-soft);border-left:5px solid var(--accent)}
+.box.info{background:#f0f0ec;border-left:5px solid var(--line2)}
+.box.achtung{background:var(--warn-soft);border-left:5px solid var(--warn)}
+.box p:first-of-type{margin-top:0} .box p:last-child{margin-bottom:0}
+.video{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fafaf7}
+.video .vi{font-size:26px;line-height:1}
+.video a{font-weight:600}
+.video .vh{font-size:15px;color:var(--muted)}
+.task{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.task:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tnum{font-weight:700;color:var(--accent)}
+.badge{font-size:13px;border-radius:20px;padding:2px 10px;background:#eceae3;color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.opt{min-height:48px;text-align:left;font:inherit;padding:8px 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt code{background:transparent;padding:0}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.fb{border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#174d2f}
+.fb.bad{background:var(--bad-soft);color:#7d1a14}
+.fb.neutral{background:#f0f0ec}
+.btn{min-height:48px;font:inherit;font-weight:600;padding:8px 18px;border-radius:12px;border:2px solid var(--accent);
+ background:var(--accent);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.cls-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.cls-row .it{flex:1 1 260px;min-width:0}
+.cls-row .it pre.code{margin:0}
+.cls-row .ch{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;font:inherit;font-size:15px;padding:6px 12px;border:2px solid var(--line2);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cls-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.cls-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.cls-row .rf{flex-basis:100%;font-size:15px;color:#7d1a14;display:none}
+.cls-row.wrong .rf{display:block}
+table.trace input,table.trace select{font:inherit;font-family:ui-monospace,Consolas,Menlo,monospace;width:100%;min-width:80px;min-height:42px;
+ border:2px solid var(--line2);border-radius:8px;padding:4px 8px;background:#fffef5}
+table.trace td.given{font-family:ui-monospace,Consolas,Menlo,monospace;background:#f7f7f4}
+table.trace td.right input,table.trace td.right select{border-color:var(--ok);background:var(--ok-soft)}
+table.trace td.wrong input,table.trace td.wrong select{border-color:var(--bad);background:var(--bad-soft)}
+.buglines{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;background:var(--code-bg)}
+.bugl{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e6e7ec;background:transparent;font-family:ui-monospace,Consolas,Menlo,monospace;
+ font-size:15.5px;white-space:pre;padding:7px 10px;min-height:40px;cursor:pointer;color:var(--ink)}
+.bugl:last-child{border-bottom:0}
+.bugl .no{display:inline-block;width:2.2em;color:#9aa0ac}
+.bugl.right{background:var(--ok-soft);outline:2px solid var(--ok)}
+.bugl.wrong{background:var(--bad-soft)}
+.pars{display:flex;flex-wrap:wrap;gap:14px}
+.pars>div{flex:1 1 300px;min-width:0}
+.pars h4{margin:6px 0;font-size:15px;color:var(--muted)}
+.plist{min-height:60px;border:2px dashed var(--line2);border-radius:12px;padding:6px;background:#fff}
+.pl{display:block;width:100%;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px;white-space:pre;
+ border:1px solid var(--line2);border-radius:8px;background:var(--code-bg);padding:7px 10px;margin:4px 0;min-height:40px;cursor:pointer;color:var(--ink);overflow-x:auto}
+.plist.ans .pl{background:#fffef5}
+.paper .aufg{border-left:5px solid var(--accent);padding-left:14px}
+.paper .pts{font-weight:700;white-space:nowrap}
+.sol{display:none;margin-top:12px;border-top:2px dashed var(--line2);padding-top:10px}
+.sol.show{display:block}
+.krit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.krit input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+.krit .kp{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:8px}
+.sum{font-weight:700;margin-top:8px;font-size:18px}
+.donebar{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--ok-soft);color:#174d2f;display:none}
+.donebar.show{display:block}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+@media (max-width:560px){ header.top h1{font-size:22px} nav.steps button{font-size:14px} .card{padding:14px 12px} }
+
+.st-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;
+ box-shadow:var(--shadow);padding:14px 16px;margin:12px 0;text-decoration:none;color:var(--ink)}
+.st-card .sn{flex:0 0 44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.st-card .stt{font-weight:700;font-size:19px}
+.st-card .sk{color:var(--muted);font-size:16px}
+.st-card .sp{font-size:14px;margin-top:4px;color:var(--muted)}
+.st-card .sp.ok{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="sub">Informatik EF</div>
+<h1>Klausurtraining Programmieren</h1>
+<div class="sub">Selbstlernmaterial für die Weihnachtsferien</div>
+</div></header>
+<main class="wrap">
+<div class="card"><h3>Worum geht es in der Klausur?</h3><p>Die Klausur ist am <b>Freitag, 08.01.2027</b>, dauert <b>90 Minuten</b> und wird <b>auf Papier</b> geschrieben. Es geht um alles, was wir seit den Herbstferien zum Programmieren in Java und Greenfoot gelernt haben – also um die Themen der Stationen 1 bis 5. In der Klausur sind die Aufgaben in einen neuen Zusammenhang eingebettet, den du noch nicht kennst. Die Ideen sind aber dieselben wie beim Saugroboter.</p><p>Die Greenfoot-Methoden <code>move</code>, <code>turn</code>, <code>isAtEdge</code> und <code>Greenfoot.getRandomNumber</code> stehen in der Klausur in einer Übersicht. Alles andere solltest du selbst schreiben können.</p></div><div class="box merke"><div class="bt">💡 So lernst du mit diesen Seiten</div><ol><li>Fülle den Bogen zur <b>Selbsteinschätzung</b> aus (Logineo). Er zeigt dir, mit welcher Station du anfangen solltest.</li><li>Jede Station hat vier Teile: <b>① Verstehen</b> (Erklärung, Videos), <b>② Prüfen</b> (kurze Fragen), <b>③ Üben</b> (Aufgaben mit Rückmeldung) und <b>④ Klausurtraining</b> (Aufgaben auf Papier mit Musterlösung und Punkten).</li><li>Code von Hand zu schreiben ist ungewohnt. Mach deshalb unbedingt die Papier-Aufgaben in ④.</li><li>Zum Schluss: <b>Station 6</b>, die Generalprobe mit einer ganzen Klausuraufgabe.</li><li>Notiere dir Fragen. Am Donnerstag, 07.01., bereiten wir die Klausur gemeinsam vor.</li></ol></div>
+<h2 style="margin-top:26px">Die Stationen</h2>
+<a class="st-card" href="1-klassen.html" style="--c:#2459a6;--cs:#e4ecf8"><div class="sn">1</div><div><div class="stt">Klassen: vom Klassendiagramm zum Quelltext</div><div class="sk">Klassendiagramm ↔ Java, Konstruktor, Objekte erzeugen, Objektdiagramm</div><div class="sp" data-st="s1"></div></div></a>
+<a class="st-card" href="2-variablen.html" style="--c:#17676a;--cs:#e2efed"><div class="sn">2</div><div><div class="stt">Variablen: deklarieren, initialisieren, zuweisen</div><div class="sk">Deklarieren, Initialisieren, Zuweisen – und die Falle mit dem Datentyp zu viel</div><div class="sp" data-st="s2"></div></div></a>
+<a class="st-card" href="3-verzweigungen.html" style="--c:#7a3e9d;--cs:#f1e7f6"><div class="sn">3</div><div><div class="stt">act() und Verzweigungen</div><div class="sk">act(), Act und Run, if und if/else, Vergleiche, Zufallszahlen, Code verfolgen</div><div class="sp" data-st="s3"></div></div></a>
+<a class="st-card" href="4-kapselung-testen.html" style="--c:#b5541c;--cs:#fbeadf"><div class="sn">4</div><div><div class="stt">Kapselung und Testen</div><div class="sk">private und public, Werte prüfen, Testfälle mit Grenzwerten</div><div class="sp" data-st="s4"></div></div></a>
+<a class="st-card" href="5-rueckgabe.html" style="--c:#2e7d4f;--cs:#e3f2e8"><div class="sn">5</div><div><div class="stt">Methoden mit Rückgabe</div><div class="sk">Aufträge und Anfragen, return, int/double/boolean, Ganzzahldivision</div><div class="sp" data-st="s5"></div></div></a>
+<a class="st-card" href="6-generalprobe.html" style="--c:#1c2230;--cs:#e9eaee"><div class="sn">6</div><div><div class="stt">Generalprobe: eine ganze Klausuraufgabe</div><div class="sk">eine ganze Klausuraufgabe in 45 Minuten – mit Selbstbewertung</div><div class="sp" data-st="s6"></div></div></a>
+<div class="box info"><div class="bt">ℹ️ Alles klappt auch am Handy</div><p>Die Seiten funktionieren auf Handy, Tablet und Computer. Für die Papier-Aufgaben brauchst du nur Stift und Papier.</p></div>
+<footer>Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt.</footer>
+</main>
+<script>
+const ANZ = {"s1": 12, "s2": 11, "s3": 13, "s4": 11, "s5": 12, "s6": 10};
+Object.keys(ANZ).forEach(id=>{
+  let n=0; try { n=Object.keys(JSON.parse(localStorage.getItem('ef-klausurtraining-'+id))||{}).length; } catch(e) {}
+  const e=document.querySelector('[data-st="'+id+'"]');
+  e.textContent = n>=ANZ[id] ? '✓ alles erledigt' : (n>0 ? n+' von '+ANZ[id]+' Teilen erledigt' : 'noch nicht begonnen');
+  if (n>=ANZ[id]) e.classList.add('ok');
+});
+</script>
+</body>
+</html>
